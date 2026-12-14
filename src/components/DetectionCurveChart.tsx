@@ -20,7 +20,7 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
 
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center border border-slate-800 rounded-lg bg-[#0B0F17] text-sm text-slate-400">
+      <div className="h-64 flex items-center justify-center border border-[#252F3D] rounded-[14px] bg-[#080F1D] text-sm text-[#929CAB]">
         Run Experiment 001 to plot detection probability curves.
       </div>
     );
@@ -59,29 +59,29 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
     <div className="relative w-full">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
         <div>
-          <h4 className="text-sm font-semibold text-slate-100">
+          <h4 className="font-cd-heading text-lg font-semibold text-[#F4F3EF]">
             Theoretical Detection Probability Without Replacement
           </h4>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#929CAB]">
             P(detection) = 1 - C(N - C, k) / C(N, k) across sample count k
           </p>
         </div>
         <div className="flex items-center gap-5 text-xs font-mono tabular-nums">
-          <span className="flex items-center gap-2 text-cyan-400">
-            <span className="inline-block w-3 h-0.5 bg-cyan-400" /> f = 50%
+          <span className="flex items-center gap-2 text-[#C8A96B]">
+            <span className="inline-block w-3 h-0.5 bg-[#C8A96B]" /> f = 50%
           </span>
-          <span className="flex items-center gap-2 text-amber-400">
-            <span className="inline-block w-3 h-0.5 bg-amber-400" /> f = 20%
+          <span className="flex items-center gap-2 text-[#D9E0E8]">
+            <span className="inline-block w-3 h-0.5 bg-[#315D91]" /> f = 20%
           </span>
-          <span className="flex items-center gap-2 text-slate-300">
-            <span className="inline-block w-3 h-0.5 bg-slate-400" /> f = 10%
+          <span className="flex items-center gap-2 text-[#AAB7C8]">
+            <span className="inline-block w-3 h-0.5 bg-[#AAB7C8]" /> f = 10%
           </span>
         </div>
       </div>
 
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-auto bg-[#0B0F17] border border-slate-800 rounded-lg cursor-crosshair select-none"
+        className="w-full h-auto bg-[#030509] border border-[#252F3D] rounded-[12px] cursor-crosshair select-none"
         onMouseLeave={() => setHoverIdx(null)}
       >
         {/* Horizontal Grid */}
@@ -94,14 +94,14 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="#1E293B"
+                stroke="#182233"
                 strokeWidth="1"
               />
               <text
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-slate-400 text-[10px] font-mono"
+                className="fill-[#929CAB] text-[10px] font-mono"
               >
                 {Math.round(tick * 100)}%
               </text>
@@ -115,28 +115,28 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
           y1={padTop}
           x2={xScale(activePoint.k)}
           y2={height - padBottom}
-          stroke="#06B6D4"
+          stroke="#C8A96B"
           strokeDasharray="4 4"
-          strokeOpacity="0.45"
+          strokeOpacity="0.55"
         />
 
         {/* Curves */}
         <path
           d={buildPath((d) => d.theoF10)}
           fill="none"
-          stroke="#94A3B8"
-          strokeWidth="2"
+          stroke="#AAB7C8"
+          strokeWidth="1.9"
         />
         <path
           d={buildPath((d) => d.theoF20)}
           fill="none"
-          stroke="#F59E0B"
-          strokeWidth="2.2"
+          stroke="#315D91"
+          strokeWidth="2.3"
         />
         <path
           d={buildPath((d) => d.theoF50)}
           fill="none"
-          stroke="#06B6D4"
+          stroke="#C8A96B"
           strokeWidth="2.4"
         />
 
@@ -151,7 +151,7 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
                   x={x}
                   y={height - 12}
                   textAnchor="middle"
-                  className="fill-slate-400 text-[10px] font-mono"
+                  className="fill-[#929CAB] text-[10px] font-mono"
                 >
                   k={d.k}
                 </text>
@@ -176,45 +176,45 @@ export const DetectionCurveChart: React.FC<DetectionCurveChartProps> = ({
               y1={padTop}
               x2={xScale(hovered.k)}
               y2={height - padBottom}
-              stroke="#E2E8F0"
+              stroke="#D9E0E8"
               strokeWidth="1"
-              strokeOpacity="0.4"
+              strokeOpacity="0.35"
             />
             <circle
               cx={xScale(hovered.k)}
               cy={yScale(hovered.theoF50)}
               r="4"
-              fill="#06B6D4"
+              fill="#C8A96B"
             />
             <circle
               cx={xScale(hovered.k)}
               cy={yScale(hovered.theoF20)}
               r="4"
-              fill="#F59E0B"
+              fill="#315D91"
             />
             <circle
               cx={xScale(hovered.k)}
               cy={yScale(hovered.theoF10)}
               r="4"
-              fill="#94A3B8"
+              fill="#AAB7C8"
             />
           </g>
         )}
       </svg>
 
       {/* Monospace Crosshair HUD */}
-      <div className="mt-2 flex flex-wrap items-center justify-between text-xs font-mono tabular-nums text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center justify-between text-xs font-mono tabular-nums text-[#929CAB]">
         <span>
           {hovered ? `Probe k = ${hovered.k}` : `Configured k = ${activePoint.k}`}
         </span>
         <div className="flex items-center gap-4">
-          <span className="text-slate-300">
+          <span className="text-[#AAB7C8]">
             10% corrupt: {((hovered ?? activePoint).theoF10 * 100).toFixed(1)}%
           </span>
-          <span className="text-amber-400">
+          <span className="text-[#D9E0E8]">
             20% corrupt: {((hovered ?? activePoint).theoF20 * 100).toFixed(1)}%
           </span>
-          <span className="text-cyan-400">
+          <span className="text-[#C8A96B]">
             50% corrupt: {((hovered ?? activePoint).theoF50 * 100).toFixed(1)}%
           </span>
         </div>

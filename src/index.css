@@ -1,16 +1,111 @@
 @import "tailwindcss";
 
+:root {
+  /* Core */
+  --cd-black: #030509;
+  --cd-midnight: #080F1D;
+  --cd-surface: #101827;
+
+  /* Typography */
+  --cd-ivory: #F4F3EF;
+  --cd-muted: #929CAB;
+  --cd-silver: #D9E0E8;
+
+  /* Accents */
+  --cd-platinum: #AAB7C8;
+  --cd-gold: #C8A96B;
+  --cd-blue: #315D91;
+  --cd-violet: #6550A0;
+
+  /* Borders */
+  --cd-border: #252F3D;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Instrument Serif", Georgia, serif;
+  --cd-body: "Manrope", system-ui, sans-serif;
+  --cd-nav: "Space Grotesk", system-ui, sans-serif;
+  --cd-label: "IBM Plex Mono", monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms ease;
+  --cd-shadow: 0 20px 60px #00000055;
+}
+
 @layer base {
   body {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    background-color: #07090E;
-    color: #F1F5F9;
+    font-family: var(--cd-body);
+    background-color: var(--cd-black);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(49, 93, 145, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 85% 15%, rgba(101, 80, 160, 0.08), transparent 65%);
+    background-attachment: fixed;
+    color: var(--cd-ivory);
   }
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  h1, h2, .font-cd-heading {
+    font-family: var(--cd-heading);
+    letter-spacing: -0.01em;
   }
+
+  .font-cd-display {
+    font-family: var(--cd-display);
+  }
+
+  .font-cd-nav {
+    font-family: var(--cd-nav);
+  }
+
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--cd-label);
     font-variant-numeric: tabular-nums;
+  }
+}
+
+.cd-glass-card {
+  background-color: rgba(8, 15, 29, 0.84);
+  border: 1px solid var(--cd-border);
+  border-radius: var(--cd-radius);
+  box-shadow: var(--cd-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.cd-btn-metallic {
+  background: linear-gradient(135deg, rgba(16, 24, 39, 0.95), rgba(8, 15, 29, 0.95));
+  border: 1px solid rgba(200, 169, 107, 0.6);
+  color: var(--cd-ivory);
+  transition: border-color var(--cd-transition), background var(--cd-transition), transform var(--cd-transition);
+}
+
+.cd-btn-metallic:hover:not(:disabled) {
+  border-color: var(--cd-gold);
+  background: linear-gradient(135deg, rgba(200, 169, 107, 0.16), rgba(49, 93, 145, 0.2));
+}
+
+@keyframes cdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cd-reveal {
+  animation: cdFadeIn 420ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-reveal {
+    animation: none;
+  }
+  .cd-btn-metallic {
+    transition: none;
   }
 }

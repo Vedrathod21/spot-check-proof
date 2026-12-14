@@ -385,45 +385,48 @@ export const ClusterWorkersView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 cd-reveal">
       {/* Header & Health Telemetry */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#252F3D]">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-100">
-            Distributed Cluster & Worker Reputation
+          <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8A96B]">
+            03 · The Empire · Distributed Coordination
+          </div>
+          <h1 className="font-cd-heading text-3xl font-semibold text-[#F4F3EF] mt-0.5">
+            Distributed Cluster &amp; Worker Reputation
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Stateful commit-reveal task leasing, adaptive sample scaling by worker trust, and HMAC key rotation over /api/v1.
+          <p className="text-sm text-[#929CAB] mt-1">
+            Stateful commit-reveal task leasing, Ed25519 request authentication, sandboxed worker_threads, and HMAC key rotation.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           {health && (
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-[#AAB7C8]">
               {health.protocolVersion} · Key {health.activeKeyId} ({health.totalKeysInRing} active)
             </span>
           )}
           <button
             onClick={exportFullLedger}
             disabled={busy}
-            className="px-3 py-2 text-xs font-medium bg-[#0F141E] hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 text-xs font-medium bg-[#080F1D] hover:bg-[#101827] border border-[#252F3D] hover:border-[#AAB7C8] text-[#D9E0E8] rounded-[10px] transition-colors flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-cyan-400" />
+            <Download className="w-3.5 h-3.5 text-[#C8A96B]" />
             Export Ledger
           </button>
           <button
             onClick={rotateKey}
             disabled={busy}
-            className="px-3.5 py-2 text-xs font-medium bg-[#0F141E] hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-medium cd-btn-metallic rounded-[10px] flex items-center gap-1.5 cursor-pointer"
           >
-            <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
+            <KeyRound className="w-3.5 h-3.5 text-[#C8A96B]" />
             Rotate HMAC Key
           </button>
         </div>
       </div>
 
       {errorMsg && (
-        <div className="bg-rose-500/10 border border-rose-500/40 rounded-md px-4 py-2.5 text-xs font-mono text-rose-300">
+        <div className="bg-rose-500/10 border border-rose-500/40 rounded-[12px] px-4 py-2.5 text-xs font-mono text-rose-300">
           Error: {errorMsg}
         </div>
       )}
@@ -431,27 +434,27 @@ export const ClusterWorkersView: React.FC = () => {
       {/* Cluster KPI Row */}
       {health && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
-            <div className="text-xs text-slate-400">Workers Online</div>
+          <div className="cd-glass-card p-4">
+            <div className="text-xs text-[#929CAB]">Workers Online</div>
             <div className="text-xl font-mono font-bold text-emerald-400 mt-1">
               {health.workersOnline} / {health.totalWorkers}
             </div>
           </div>
-          <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
-            <div className="text-xs text-slate-400">Distributed Tasks</div>
-            <div className="text-xl font-mono font-bold text-slate-100 mt-1">
+          <div className="cd-glass-card p-4">
+            <div className="text-xs text-[#929CAB]">Distributed Tasks</div>
+            <div className="text-xl font-mono font-bold text-[#F4F3EF] mt-1">
               {health.totalTasksInCoordinator}
             </div>
           </div>
-          <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
-            <div className="text-xs text-slate-400">Signed Ledger Records</div>
-            <div className="text-xl font-mono font-bold text-cyan-400 mt-1">
+          <div className="cd-glass-card p-4">
+            <div className="text-xs text-[#929CAB]">Signed Ledger Records</div>
+            <div className="text-xl font-mono font-bold text-[#C8A96B] mt-1">
               {health.totalLedgerEntries}
             </div>
           </div>
-          <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
-            <div className="text-xs text-slate-400">Coordinator Uptime</div>
-            <div className="text-xl font-mono font-bold text-slate-100 mt-1">
+          <div className="cd-glass-card p-4">
+            <div className="text-xs text-[#929CAB]">Coordinator Uptime</div>
+            <div className="text-xl font-mono font-bold text-[#D9E0E8] mt-1">
               {health.uptimeSeconds}s
             </div>
           </div>
@@ -460,21 +463,21 @@ export const ClusterWorkersView: React.FC = () => {
 
       {/* Dispatch Distributed Task + Register Worker */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-4">
+        <div className="lg:col-span-8 cd-glass-card p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="font-cd-heading text-xl font-semibold text-[#F4F3EF]">
               Dispatch Stateful Task Lifecycle (Create → Submit → Challenge → Verify)
             </h2>
-            <span className="text-xs font-mono text-slate-400">POST /api/v1/tasks</span>
+            <span className="text-xs font-mono text-[#929CAB]">POST /api/v1/tasks</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Target Worker</label>
+              <label className="block text-xs text-[#AAB7C8] mb-1">Target Worker</label>
               <select
                 value={selectedWorkerId}
                 onChange={(e) => setSelectedWorkerId(e.target.value)}
-                className="w-full bg-[#07090E] border border-slate-800 rounded px-2.5 py-2 text-xs text-slate-100"
+                className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-2.5 py-2 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
               >
                 {workers.map((w) => (
                   <option key={w.workerId} value={w.workerId}>
@@ -484,11 +487,11 @@ export const ClusterWorkersView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Workload</label>
+              <label className="block text-xs text-[#AAB7C8] mb-1">Workload</label>
               <select
                 value={workloadType}
                 onChange={(e) => setWorkloadType(e.target.value)}
-                className="w-full bg-[#07090E] border border-slate-800 rounded px-2.5 py-2 text-xs text-slate-100"
+                className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-2.5 py-2 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
               >
                 <option value="tile_compute">tile_compute</option>
                 <option value="raytrace_tile">raytrace_tile</option>
@@ -497,13 +500,13 @@ export const ClusterWorkersView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Verification Policy</label>
+              <label className="block text-xs text-[#AAB7C8] mb-1">Verification Policy</label>
               <select
                 value={policy}
                 onChange={(e) =>
                   setPolicy(e.target.value as 'standard' | 'adaptive' | 'high_assurance')
                 }
-                className="w-full bg-[#07090E] border border-slate-800 rounded px-2.5 py-2 text-xs text-slate-100"
+                className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-2.5 py-2 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
               >
                 <option value="adaptive">Adaptive (scales k by trust)</option>
                 <option value="standard">Standard Spot-Check</option>
@@ -511,11 +514,11 @@ export const ClusterWorkersView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Worker Behavior</label>
+              <label className="block text-xs text-[#AAB7C8] mb-1">Worker Behavior</label>
               <select
                 value={attackScenario}
                 onChange={(e) => setAttackScenario(e.target.value)}
-                className="w-full bg-[#07090E] border border-slate-800 rounded px-2.5 py-2 text-xs text-slate-100"
+                className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-2.5 py-2 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
               >
                 <option value="genuine">Genuine Execution</option>
                 <option value="partial_corruption">Partial Corruption (25%)</option>
@@ -528,7 +531,7 @@ export const ClusterWorkersView: React.FC = () => {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
             <div className="flex items-center gap-3 text-xs">
-              <span className="text-slate-400">Tiles:</span>
+              <span className="text-[#929CAB]">Tiles:</span>
               <input
                 type="range"
                 min={16}
@@ -536,29 +539,29 @@ export const ClusterWorkersView: React.FC = () => {
                 step={16}
                 value={numTiles}
                 onChange={(e) => setNumTiles(Number(e.target.value))}
-                className="w-32 accent-cyan-400 cursor-pointer"
+                className="w-32 accent-[#C8A96B] cursor-pointer"
               />
-              <span className="font-mono text-cyan-400">{numTiles}</span>
+              <span className="font-mono text-[#C8A96B]">{numTiles}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={dispatchSignedParallel}
                 disabled={busy}
-                className="px-3.5 py-2 bg-[#07090E] hover:bg-slate-800 border border-slate-700 text-cyan-300 font-medium text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-2 bg-[#030509] hover:bg-[#101827] border border-[#252F3D] hover:border-[#315D91] text-[#D9E0E8] font-medium text-xs rounded-[10px] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C8A96B]" />
                 Signed Parallel Dispatch
               </button>
               <button
                 onClick={dispatchLifecycleTask}
                 disabled={busy}
-                className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs rounded-md transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 cd-btn-metallic font-semibold text-xs rounded-[10px] flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {busy ? (
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#C8A96B]" />
                 ) : (
-                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <Play className="w-3.5 h-3.5 fill-current text-[#C8A96B]" />
                 )}
                 Dispatch &amp; Verify Task
               </button>
@@ -569,10 +572,10 @@ export const ClusterWorkersView: React.FC = () => {
         {/* Register Worker */}
         <form
           onSubmit={registerWorker}
-          className="lg:col-span-4 bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-3"
+          className="lg:col-span-4 cd-glass-card p-5 space-y-3"
         >
-          <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-            <UserPlus className="w-4 h-4 text-cyan-400" />
+          <h2 className="font-cd-heading text-xl font-semibold text-[#F4F3EF] flex items-center gap-2">
+            <UserPlus className="w-4 h-4 text-[#C8A96B]" />
             Register Volunteer Node
           </h2>
           <input
@@ -580,33 +583,33 @@ export const ClusterWorkersView: React.FC = () => {
             placeholder="Worker ID (e.g. worker-delta)"
             value={newWorkerId}
             onChange={(e) => setNewWorkerId(e.target.value)}
-            className="w-full bg-[#07090E] border border-slate-800 rounded px-3 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-cyan-500"
+            className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-3 py-2 text-xs font-mono text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
           />
           <input
             type="text"
             placeholder="Node Label (e.g. Ryzen 9 CPU)"
             value={newWorkerLabel}
             onChange={(e) => setNewWorkerLabel(e.target.value)}
-            className="w-full bg-[#07090E] border border-slate-800 rounded px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+            className="w-full bg-[#030509] border border-[#252F3D] rounded-[10px] px-3 py-2 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#C8A96B]"
           />
           <button
             type="submit"
             disabled={busy || !newWorkerId.trim()}
-            className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-xs rounded-md transition-colors cursor-pointer disabled:opacity-40"
+            className="w-full py-2 bg-[#101827] hover:bg-[#315D91]/25 border border-[#252F3D] hover:border-[#AAB7C8] text-[#D9E0E8] font-medium text-xs rounded-[10px] transition-colors cursor-pointer disabled:opacity-40"
           >
-            Generate Ed25519 Identity & Join
+            Generate Ed25519 Identity &amp; Join
           </button>
         </form>
       </div>
 
       {/* Worker Reputation Table */}
-      <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 overflow-x-auto">
-        <h3 className="text-sm font-semibold text-slate-100 mb-3">
-          Worker Registry & Reputation Engine
+      <div className="cd-glass-card p-5 overflow-x-auto">
+        <h3 className="font-cd-heading text-xl font-semibold text-[#F4F3EF] mb-3">
+          Worker Registry &amp; Reputation Engine
         </h3>
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400">
+            <tr className="border-b border-[#252F3D] text-[#929CAB]">
               <th className="py-2 pr-4">Worker ID</th>
               <th className="py-2 pr-4">Node Label</th>
               <th className="py-2 pr-4">Trust Tier</th>
@@ -616,15 +619,15 @@ export const ClusterWorkersView: React.FC = () => {
               <th className="py-2 text-right">Heartbeat</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70 font-mono">
+          <tbody className="divide-y divide-[#252F3D]/70 font-mono">
             {workers.map((w) => (
-              <tr key={w.workerId} className="hover:bg-slate-800/30">
-                <td className="py-2.5 pr-4 text-slate-100 font-semibold">{w.workerId}</td>
-                <td className="py-2.5 pr-4 font-sans text-slate-300">{w.label}</td>
+              <tr key={w.workerId} className="hover:bg-[#101827]/70">
+                <td className="py-2.5 pr-4 text-[#F4F3EF] font-semibold">{w.workerId}</td>
+                <td className="py-2.5 pr-4 font-sans text-[#D9E0E8]">{w.label}</td>
                 <td className={`py-2.5 pr-4 font-semibold ${tierClass(w.trustTier)}`}>
                   {w.trustTier}
                 </td>
-                <td className="py-2.5 pr-4 text-right text-cyan-400">
+                <td className="py-2.5 pr-4 text-right text-[#C8A96B]">
                   {(w.reputationScore * 100).toFixed(1)}%
                 </td>
                 <td className="py-2.5 pr-4 text-right">
@@ -632,13 +635,13 @@ export const ClusterWorkersView: React.FC = () => {
                   <span className="text-rose-400">{w.failedTasks}</span> /{' '}
                   <span className="text-amber-400">{w.inconclusiveTasks}</span>
                 </td>
-                <td className="py-2.5 pr-4 text-right text-slate-300">
+                <td className="py-2.5 pr-4 text-right text-[#D9E0E8]">
                   {w.avgLatencyMs.toFixed(2)} ms
                 </td>
                 <td className="py-2.5 text-right">
                   <button
                     onClick={() => sendHeartbeat(w.workerId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#07090E] border border-slate-800 hover:border-cyan-500/50 rounded text-slate-300 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#030509] border border-[#252F3D] hover:border-[#C8A96B] rounded-[8px] text-[#D9E0E8] cursor-pointer"
                   >
                     <HeartPulse className="w-3 h-3 text-emerald-400" /> Ping
                   </button>
@@ -650,18 +653,18 @@ export const ClusterWorkersView: React.FC = () => {
       </div>
 
       {/* Distributed Task History */}
-      <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 overflow-x-auto">
-        <h3 className="text-sm font-semibold text-slate-100 mb-3">
+      <div className="cd-glass-card p-5 overflow-x-auto">
+        <h3 className="font-cd-heading text-xl font-semibold text-[#F4F3EF] mb-3">
           Distributed Task Lifecycle History
         </h3>
         {tasks.length === 0 ? (
-          <p className="text-xs text-slate-400 py-4">
+          <p className="text-xs text-[#929CAB] py-4">
             No distributed tasks dispatched yet. Click &ldquo;Dispatch &amp; Verify Task&rdquo; above to execute a stateful commit-reveal lifecycle.
           </p>
         ) : (
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400">
+              <tr className="border-b border-[#252F3D] text-[#929CAB]">
                 <th className="py-2 pr-4">Task ID</th>
                 <th className="py-2 pr-4">Worker</th>
                 <th className="py-2 pr-4">Policy</th>
@@ -671,16 +674,16 @@ export const ClusterWorkersView: React.FC = () => {
                 <th className="py-2 text-right">Evidence</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 font-mono">
+            <tbody className="divide-y divide-[#252F3D]/70 font-mono">
               {tasks.map((t) => (
-                <tr key={t.taskId} className="hover:bg-slate-800/30">
-                  <td className="py-2.5 pr-4 text-slate-100">{t.taskId}</td>
-                  <td className="py-2.5 pr-4 text-slate-300">{t.assignedWorkerId}</td>
-                  <td className="py-2.5 pr-4 text-slate-300">{t.policy}</td>
-                  <td className="py-2.5 pr-4 text-cyan-400">
+                <tr key={t.taskId} className="hover:bg-[#101827]/70">
+                  <td className="py-2.5 pr-4 text-[#F4F3EF]">{t.taskId}</td>
+                  <td className="py-2.5 pr-4 text-[#D9E0E8]">{t.assignedWorkerId}</td>
+                  <td className="py-2.5 pr-4 text-[#AAB7C8]">{t.policy}</td>
+                  <td className="py-2.5 pr-4 text-[#C8A96B]">
                     {t.challenge?.k ?? t.baseKSample} / {t.manifest.numTiles}
                   </td>
-                  <td className="py-2.5 pr-4 text-slate-400">{t.manifest.keyId}</td>
+                  <td className="py-2.5 pr-4 text-[#929CAB]">{t.manifest.keyId}</td>
                   <td className="py-2.5 pr-4">
                     {t.decision ? (
                       <span
@@ -704,7 +707,7 @@ export const ClusterWorkersView: React.FC = () => {
                         {t.decision.status}
                       </span>
                     ) : (
-                      <span className="text-slate-400">{t.state}</span>
+                      <span className="text-[#929CAB]">{t.state}</span>
                     )}
                   </td>
                   <td className="py-2.5 text-right">
@@ -713,16 +716,16 @@ export const ClusterWorkersView: React.FC = () => {
                         <button
                           onClick={() => retryTaskAndVerify(t.taskId)}
                           disabled={busy}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#07090E] border border-slate-800 hover:border-amber-500/50 rounded text-amber-300 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#030509] border border-[#252F3D] hover:border-[#C8A96B] rounded-[8px] text-[#C8A96B] cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" /> Retry
                         </button>
                       )}
                       <button
                         onClick={() => exportEvidence(t.taskId)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#07090E] border border-slate-800 hover:border-cyan-500/50 rounded text-slate-300 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#030509] border border-[#252F3D] hover:border-[#AAB7C8] rounded-[8px] text-[#D9E0E8] cursor-pointer"
                       >
-                        <Download className="w-3 h-3 text-cyan-400" /> JSON
+                        <Download className="w-3 h-3 text-[#C8A96B]" /> JSON
                       </button>
                     </div>
                   </td>
@@ -734,49 +737,49 @@ export const ClusterWorkersView: React.FC = () => {
       </div>
 
       {/* Sandboxed Parallel Execution Benchmark */}
-      <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-4">
+      <div className="cd-glass-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-cyan-400" />
+            <h3 className="font-cd-heading text-xl font-semibold text-[#F4F3EF] flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-[#C8A96B]" />
               Sandboxed Worker-Threads Benchmark &amp; Bitwise Parity
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#929CAB] mt-0.5">
               Compares single-thread execution against V8 heap-limited (64 MB) parallel worker_threads execution.
             </p>
           </div>
           <button
             onClick={runSandboxBenchmark}
             disabled={benchBusy}
-            className="px-3.5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-md transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2 text-xs font-semibold cd-btn-metallic rounded-[10px] flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
           >
             {benchBusy ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#C8A96B]" />
             ) : (
-              <Play className="w-3.5 h-3.5 fill-current" />
+              <Play className="w-3.5 h-3.5 fill-current text-[#C8A96B]" />
             )}
             Run Parallel Benchmark
           </button>
         </div>
 
         {benchmark ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-xs pt-2 border-t border-slate-800">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-xs pt-3 border-t border-[#252F3D]">
             <div>
-              <div className="text-slate-400 font-sans">Sequential Time</div>
-              <div className="text-base font-bold text-slate-100 mt-0.5">
+              <div className="text-[#929CAB] font-sans">Sequential Time</div>
+              <div className="text-base font-bold text-[#F4F3EF] mt-0.5">
                 {benchmark.sequentialMs.toFixed(2)} ms
               </div>
             </div>
             <div>
-              <div className="text-slate-400 font-sans">
+              <div className="text-[#929CAB] font-sans">
                 Parallel ({benchmark.threadsUsed} threads, {benchmark.maxHeapMbPerWorker} MB cap)
               </div>
-              <div className="text-base font-bold text-cyan-400 mt-0.5">
+              <div className="text-base font-bold text-[#C8A96B] mt-0.5">
                 {benchmark.parallelMs.toFixed(2)} ms
               </div>
             </div>
             <div>
-              <div className="text-slate-400 font-sans">Bitwise Output Parity</div>
+              <div className="text-[#929CAB] font-sans">Bitwise Output Parity</div>
               <div
                 className={`text-base font-bold mt-0.5 ${
                   benchmark.bitwiseParityVerified ? 'text-emerald-400' : 'text-rose-400'
@@ -786,36 +789,36 @@ export const ClusterWorkersView: React.FC = () => {
               </div>
             </div>
             <div>
-              <div className="text-slate-400 font-sans">Final Aggregate Digest</div>
-              <div className="text-slate-300 truncate mt-1">
+              <div className="text-[#929CAB] font-sans">Final Aggregate Digest</div>
+              <div className="text-[#D9E0E8] truncate mt-1">
                 {benchmark.parallelFinalHash}
               </div>
             </div>
           </div>
         ) : (
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#929CAB]">
             Click &ldquo;Run Parallel Benchmark&rdquo; to execute real worker_threads timing and deterministic hash parity verification.
           </p>
         )}
       </div>
 
       {/* Live Security Alerts */}
-      <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-3">
+      <div className="cd-glass-card p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-cyan-400" />
+          <h3 className="font-cd-heading text-xl font-semibold text-[#F4F3EF] flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-[#C8A96B]" />
             Security &amp; Verification Alerts
           </h3>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-[#929CAB]">
             GET /api/v1/security/alerts · {alerts.length} recorded
           </span>
         </div>
         {alerts.length === 0 ? (
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#929CAB]">
             No security alerts triggered yet. Adversarial failures, duplicate submissions, unauthorized workers, or trust-tier downgrades appear here in real time.
           </p>
         ) : (
-          <div className="divide-y divide-slate-800/70 text-xs font-mono">
+          <div className="divide-y divide-[#252F3D]/70 text-xs font-mono">
             {alerts.slice(0, 10).map((a) => (
               <div
                 key={a.id}
@@ -827,15 +830,15 @@ export const ClusterWorkersView: React.FC = () => {
                       a.severity === 'HIGH'
                         ? 'text-rose-400 font-semibold'
                         : a.severity === 'MEDIUM'
-                          ? 'text-amber-400 font-semibold'
-                          : 'text-slate-300'
+                          ? 'text-[#C8A96B] font-semibold'
+                          : 'text-[#D9E0E8]'
                     }
                   >
                     [{a.severity}] {a.category}
                   </span>{' '}
-                  <span className="font-sans text-slate-300">{a.message}</span>
+                  <span className="font-sans text-[#D9E0E8]">{a.message}</span>
                 </div>
-                <span className="text-slate-500 shrink-0">{a.timestamp}</span>
+                <span className="text-[#929CAB] shrink-0">{a.timestamp}</span>
               </div>
             ))}
           </div>
