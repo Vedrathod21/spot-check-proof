@@ -255,6 +255,7 @@ export default function App() {
   const [doFullReplay, setDoFullReplay] = useState(false);
 
   const [simLoading, setSimLoading] = useState(false);
+  const [simError, setSimError] = useState<string | null>(null);
   const [simResult, setSimResult] = useState<SimulationResponse | null>(null);
   const [selectedProofIdx, setSelectedProofIdx] = useState<number>(0);
 
@@ -297,6 +298,7 @@ export default function App() {
 
   const runSimulation = async () => {
     setSimLoading(true);
+    setSimError(null);
     try {
       const res = await fetch('/api/run-simulation', {
         method: 'POST',
@@ -314,14 +316,22 @@ export default function App() {
           doFullReplay,
         }),
       });
-      const data = await res.json();
-      if (data.success) {
-        setSimResult(data);
-        setSelectedProofIdx(0);
-        await fetchLedger();
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          `Simulation API returned HTTP ${res.status} without JSON payload. Ensure the /api backend function is deployed.`
+        );
       }
-    } catch (e) {
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || `Simulation failed with HTTP ${res.status}`);
+      }
+      setSimResult(data);
+      setSelectedProofIdx(0);
+      await fetchLedger();
+    } catch (e: any) {
       console.error(e);
+      setSimError(e?.message || 'Unable to execute verification pipeline');
     } finally {
       setSimLoading(false);
     }
@@ -1126,6 +1136,24 @@ export default function App() {
                       </div>
                     </div>
                   </>
+                ) : simError ? (
+                  <div className="cd-glass-card p-8 sm:p-10 text-center space-y-4 border-rose-500/40">
+                    <div className="inline-flex items-center gap-2 text-rose-400 font-mono text-sm font-semibold">
+                      <XCircle className="w-5 h-5 shrink-0" />
+                      Simulation Request Failed
+                    </div>
+                    <p className="text-xs font-mono text-[#D9E0E8] max-w-xl mx-auto">
+                      {simError}
+                    </p>
+                    <button
+                      onClick={runSimulation}
+                      disabled={simLoading}
+                      className="cd-btn-metallic px-5 py-2 text-xs font-cd-nav uppercase tracking-[0.08em] rounded-[10px] inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 text-[#C8A96B] ${simLoading ? 'animate-spin' : ''}`} />
+                      Retry Audit Simulation
+                    </button>
+                  </div>
                 ) : (
                   <div className="cd-glass-card p-12 text-center text-sm text-[#929CAB]">
                     Running initial cryptographic audit simulation...

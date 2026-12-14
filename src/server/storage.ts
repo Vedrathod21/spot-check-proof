@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import {
@@ -10,7 +11,23 @@ import {
   verifyEd25519,
 } from './spotCheckProof.js';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+function resolveDataDir(): string {
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), 'spot-check-proof-data');
+  }
+  const localDir = path.resolve(process.cwd(), 'data');
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    return path.join(os.tmpdir(), 'spot-check-proof-data');
+  }
+}
+
+const DATA_DIR = resolveDataDir();
 const EVIDENCE_DIR = path.join(DATA_DIR, 'evidence');
 const LEDGER_FILE = path.join(DATA_DIR, 'audit-ledger.jsonl');
 const AUDITOR_KEY_FILE = path.join(DATA_DIR, 'auditor-keypair.json');
@@ -27,10 +44,14 @@ function ensureDataDirs(): void {
 }
 
 function atomicWriteJson(filePath: string, data: unknown, mode = 0o600): void {
-  ensureDataDirs();
-  const tmp = `${filePath}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: 'utf-8', mode });
-  fs.renameSync(tmp, filePath);
+  try {
+    ensureDataDirs();
+    const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: 'utf-8', mode });
+    fs.renameSync(tmp, filePath);
+  } catch (err) {
+    console.warn('Non-fatal storage write skip:', (err as Error).message);
+  }
 }
 
 export function loadOrCreateAuditorKeyPair(): Ed25519KeyPair {
@@ -139,8 +160,12 @@ export function saveClusterState<W, T, A>(
 }
 
 export function appendLedgerRecordToDisk(entry: AuditLedgerEntry): void {
-  ensureDataDirs();
-  fs.appendFileSync(LEDGER_FILE, JSON.stringify(entry) + '\n', 'utf-8');
+  try {
+    ensureDataDirs();
+    fs.appendFileSync(LEDGER_FILE, JSON.stringify(entry) + '\n', 'utf-8');
+  } catch (err) {
+    console.warn('Non-fatal ledger append skip:', (err as Error).message);
+  }
 }
 
 export function verifyLedgerEntries(
