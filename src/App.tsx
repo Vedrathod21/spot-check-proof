@@ -1,0 +1,1634 @@
+import React, { useEffect, useState } from 'react';
+import {
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Play,
+  RefreshCw,
+  Search,
+  Shield,
+  FlaskConical,
+  FileCode2,
+  BookOpen,
+} from 'lucide-react';
+import { DetectionCurveChart } from './components/DetectionCurveChart';
+import { ClusterWorkersView } from './components/ClusterWorkersView';
+
+type ActiveTab = 'workbench' | 'cluster' | 'experiment' | 'ledger' | 'tests';
+
+type WorkloadType =
+  | 'tile_compute'
+  | 'raytrace_tile'
+  | 'scientific_matrix'
+  | 'data_pipeline';
+
+type ReproducibilityProfile = 'bitwise_deterministic' | 'numerically_tolerant';
+
+type VerificationPolicy = 'standard' | 'adaptive' | 'high_assurance';
+
+type AttackScenario =
+  | 'genuine'
+  | 'partial_corruption'
+  | 'completely_fabricated'
+  | 'modified_final_hash'
+  | 'bad_signature'
+  | 'wrong_seed'
+  | 'missing_evidence'
+  | 'replay_attack';
+
+interface MerkleProof {
+  leafIndex: number;
+  leafHash: string;
+  siblings: string[];
+  root: string;
+  verified: boolean;
+}
+
+interface Checkpoint {
+  taskId: string;
+  checkpointId: number;
+  workloadVersion: string;
+  tileIndex: number;
+  inputCommitment: string;
+  outputCommitment: string;
+  stateCommitment: string;
+}
+
+interface ProtocolMessage {
+  stage: number;
+  type: string;
+  actor: string;
+  summary: string;
+  digest: string;
+  timestampMs: number;
+}
+
+interface AuditorVerdict {
+  auditorId: string;
+  status: 'PASS' | 'FAIL';
+  checkedIndices: number[];
+  mismatchedIndices: number[];
+}
+
+interface SimulationResponse {
+  success: boolean;
+  manifest: {
+    protocolVersion: string;
+    taskId: string;
+    workloadType: WorkloadType;
+    workloadVersion: string;
+    numTiles: number;
+    workPerTile: number;
+    profile: ReproducibilityProfile;
+    keyId: string;
+  };
+  seedCommitment: string;
+  taskNonce: string;
+  volunteerPublicKeyHex: string;
+  volunteerSignatureHex: string;
+  merkleRoot: string;
+  finalOutputHash: string;
+  checkpointsCount: number;
+  corruptedCount: number;
+  attackScenario: AttackScenario;
+  policy: VerificationPolicy;
+  challenge: {
+    taskId: string;
+    challengeSecret: string;
+    commitment: string;
+    merkleRootBound: string;
+    k: number;
+    issuedAt: number;
+    expiresAt: number;
+  };
+  decision: {
+    taskId: string;
+    protocolVersion: string;
+    policy: VerificationPolicy;
+    status: 'PASS' | 'FAIL' | 'INCONCLUSIVE';
+    staticOk: boolean;
+    signatureOk: boolean;
+    merkleRootOk: boolean;
+    challengeFreshOk: boolean;
+    spotCheck?: {
+      selectedIndices: number[];
+      matchedIndices: number[];
+      mismatchedIndices: number[];
+      merkleProofsVerified: number;
+      merkleProofsFailed: number;
+      sampleProofs: MerkleProof[];
+      allMatched: boolean;
+      details: string;
+    };
+    auditorConsensus?: AuditorVerdict[];
+    fullReplayOk: boolean | null;
+    reasons: string[];
+    confidenceNote: string;
+    metrics: {
+      volunteerMs: number;
+      staticValidationMs: number;
+      spotCheckMs: number;
+      fullReplayMs: number | null;
+      overheadRatio: number;
+      theoreticalDetectionWithReplacement: number;
+      theoreticalDetectionWithoutReplacement: number;
+    };
+  };
+  protocolTrace: ProtocolMessage[];
+  checkpoints: Checkpoint[];
+}
+
+interface LedgerEntry {
+  seq: number;
+  timestamp: string;
+  taskId: string;
+  workloadType: WorkloadType;
+  attackScenario: AttackScenario;
+  policy?: VerificationPolicy;
+  status: 'PASS' | 'FAIL' | 'INCONCLUSIVE';
+  numTiles: number;
+  kSample: number;
+  corruptedCount: number;
+  merkleRoot: string;
+  prevEntryHash: string;
+  entryHash: string;
+  auditorSignature: string;
+}
+
+interface AuditFinding {
+  id: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  status: string;
+  title: string;
+  detail: string;
+}
+
+interface LiveTestCase {
+  name: string;
+  category: string;
+  status: 'PASS' | 'FAIL';
+  durationMs: number;
+  description: string;
+}
+
+interface ExperimentData {
+  trials: Array<{
+    scenario: string;
+    attackScenario: AttackScenario;
+    numTiles: number;
+    kSample: number;
+    trials: number;
+    detectedFailures: number;
+    passes: number;
+    empiricalRate: number;
+    theoreticalDetection: number;
+    avgVolunteerMs: number;
+    avgSpotCheckMs: number;
+    speedupPercent: number;
+  }>;
+  detectionCurve: Array<{
+    k: number;
+    theoF10: number;
+    theoF20: number;
+    theoF50: number;
+  }>;
+  summary: {
+    falseAcceptanceRate: number;
+    falseRejectionRate: number;
+    avgOverheadReductionPct: number;
+  };
+}
+
+interface BlueprintData {
+  modules: Array<{
+    id: string;
+    name: string;
+    package: string;
+    responsibility: string;
+  }>;
+  departments: Array<{
+    code: string;
+    name: string;
+    head: string;
+    focus: string;
+  }>;
+  threats: Array<{
+    threat: string;
+    attack: string;
+    defence: string;
+  }>;
+}
+
+const WORKLOAD_LABELS: Record<WorkloadType, string> = {
+  tile_compute: 'Algorithmic Tile Compute (Integer Mixing)',
+  raytrace_tile: 'CPU Ray-Traced Tile Shading (Category A)',
+  scientific_matrix: 'Scientific Matrix Dot-Norm (Category B)',
+  data_pipeline: 'Deterministic Sort & Filter Batch (Category C)',
+};
+
+const ATTACK_LABELS: Record<AttackScenario, string> = {
+  genuine: 'Genuine Honest Execution',
+  partial_corruption: 'Partial Checkpoint Fabrication',
+  completely_fabricated: 'Completely Fabricated Random Output',
+  modified_final_hash: 'Modified Final Aggregate Hash Only',
+  bad_signature: 'Forged / Corrupted Ed25519 Signature',
+  wrong_seed: 'Seed Manipulation (Wrong Nonce)',
+  missing_evidence: 'Incomplete / Missing Checkpoints',
+  replay_attack: 'Old Task Replay Attack',
+};
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('workbench');
+
+  // Audit Workbench parameters
+  const [taskId, setTaskId] = useState('scp-task-001');
+  const [workloadType, setWorkloadType] = useState<WorkloadType>('tile_compute');
+  const [profile, setProfile] = useState<ReproducibilityProfile>('bitwise_deterministic');
+  const [policy, setPolicy] = useState<VerificationPolicy>('standard');
+  const [numTiles, setNumTiles] = useState(64);
+  const [workPerTile, setWorkPerTile] = useState(250);
+  const [kSample, setKSample] = useState(8);
+  const [attackScenario, setAttackScenario] = useState<AttackScenario>('genuine');
+  const [corruptRatio, setCorruptRatio] = useState(0.2);
+  const [doFullReplay, setDoFullReplay] = useState(false);
+
+  const [simLoading, setSimLoading] = useState(false);
+  const [simResult, setSimResult] = useState<SimulationResponse | null>(null);
+  const [selectedProofIdx, setSelectedProofIdx] = useState<number>(0);
+
+  // Experiment 001 state
+  const [expTiles, setExpTiles] = useState(64);
+  const [expKSample, setExpKSample] = useState(8);
+  const [expTrials, setExpTrials] = useState(12);
+  const [expCorrupt, setExpCorrupt] = useState(0.2);
+  const [expLoading, setExpLoading] = useState(false);
+  const [expData, setExpData] = useState<ExperimentData | null>(null);
+
+  // Ledger state
+  const [ledgerEntries, setLedgerEntries] = useState<LedgerEntry[]>([]);
+  const [ledgerChainValid, setLedgerChainValid] = useState(true);
+  const [auditorPubKey, setAuditorPubKey] = useState('');
+  const [ledgerFilter, setLedgerFilter] = useState<'ALL' | 'PASS' | 'FAIL' | 'INCONCLUSIVE'>('ALL');
+  const [ledgerSearch, setLedgerSearch] = useState('');
+
+  // Tests & Audit state
+  const [testsLoading, setTestsLoading] = useState(false);
+  const [tests, setTests] = useState<LiveTestCase[]>([]);
+  const [auditFindings, setAuditFindings] = useState<AuditFinding[]>([]);
+
+  // Blueprint state
+  const [blueprint, setBlueprint] = useState<BlueprintData | null>(null);
+
+  const fetchLedger = async () => {
+    try {
+      const res = await fetch('/api/ledger');
+      const data = await res.json();
+      if (data.success) {
+        setLedgerEntries(data.entries);
+        setLedgerChainValid(data.chainValid);
+        setAuditorPubKey(data.auditorPublicKeyHex);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const runSimulation = async () => {
+    setSimLoading(true);
+    try {
+      const res = await fetch('/api/run-simulation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          taskId,
+          workloadType,
+          profile,
+          policy,
+          numTiles,
+          workPerTile,
+          kSample: Math.min(kSample, numTiles),
+          attackScenario,
+          corruptRatio,
+          doFullReplay,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSimResult(data);
+        setSelectedProofIdx(0);
+        await fetchLedger();
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setSimLoading(false);
+    }
+  };
+
+  const runExperiment = async () => {
+    setExpLoading(true);
+    try {
+      const res = await fetch('/api/experiment-001', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          numTiles: expTiles,
+          workPerTile: 120,
+          kSample: Math.min(expKSample, expTiles),
+          trialsPerScenario: expTrials,
+          partialCorruptFraction: expCorrupt,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setExpData(data);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setExpLoading(false);
+    }
+  };
+
+  const runTests = async () => {
+    setTestsLoading(true);
+    try {
+      const res = await fetch('/api/run-tests', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        setTests(data.tests);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setTestsLoading(false);
+    }
+  };
+
+  const loadBlueprint = async () => {
+    try {
+      const res = await fetch('/api/blueprint');
+      const data = await res.json();
+      if (data.success) {
+        setBlueprint(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const loadAuditReport = async () => {
+    try {
+      const res = await fetch('/api/v1/audit-report');
+      const data = await res.json();
+      if (data.success) {
+        setAuditFindings(data.findings);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    runSimulation();
+    loadBlueprint();
+    loadAuditReport();
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 'experiment' && !expData) runExperiment();
+    if (activeTab === 'ledger') fetchLedger();
+    if (activeTab === 'tests' && tests.length === 0) runTests();
+  }, [activeTab]);
+
+  const filteredLedger = ledgerEntries.filter((entry) => {
+    const matchesStatus = ledgerFilter === 'ALL' || entry.status === ledgerFilter;
+    const matchesQuery =
+      !ledgerSearch.trim() ||
+      entry.taskId.toLowerCase().includes(ledgerSearch.toLowerCase()) ||
+      entry.workloadType.toLowerCase().includes(ledgerSearch.toLowerCase()) ||
+      entry.attackScenario.toLowerCase().includes(ledgerSearch.toLowerCase());
+    return matchesStatus && matchesQuery;
+  });
+
+  const activeProof =
+    simResult?.decision.spotCheck?.sampleProofs[selectedProofIdx] ?? null;
+
+  const statusMeta = (status: 'PASS' | 'FAIL' | 'INCONCLUSIVE') => {
+    if (status === 'PASS') {
+      return {
+        text: 'text-emerald-400',
+        border: 'border-emerald-500/40',
+        bg: 'bg-emerald-500/10',
+        icon: <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />,
+      };
+    }
+    if (status === 'INCONCLUSIVE') {
+      return {
+        text: 'text-amber-400',
+        border: 'border-amber-500/40',
+        bg: 'bg-amber-500/10',
+        icon: <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />,
+      };
+    }
+    return {
+      text: 'text-rose-400',
+      border: 'border-rose-500/40',
+      bg: 'bg-rose-500/10',
+      icon: <XCircle className="w-5 h-5 text-rose-400 shrink-0" />,
+    };
+  };
+
+  return (
+    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col">
+      {/* Top Navigation Bar — 3-Zone Contract */}
+      <header className="border-b border-slate-800 bg-[#0B0F17]/95 backdrop-blur sticky top-0 z-40">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+          {/* Zone 1: Wordmark */}
+          <button
+            onClick={() => setActiveTab('workbench')}
+            className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+          >
+            Spot-Check Proof
+          </button>
+
+          {/* Zone 2: Navigation Links */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-6 text-sm font-medium"
+          >
+            {(
+              [
+                ['workbench', 'Audit Workbench'],
+                ['cluster', 'Cluster & Nodes'],
+                ['experiment', 'Experiment 001'],
+                ['ledger', 'Audit Ledger'],
+                ['tests', 'Tests & Audit'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => setActiveTab(id)}
+                className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                  activeTab === id
+                    ? 'text-cyan-400 border-cyan-400'
+                    : 'text-slate-400 border-transparent hover:text-slate-100'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Zone 3: Single Primary Action */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={() => {
+                if (activeTab !== 'workbench') setActiveTab('workbench');
+                runSimulation();
+              }}
+              disabled={simLoading}
+              className="px-4 py-2 text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-md transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            >
+              {simLoading ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Play className="w-3.5 h-3.5 fill-current" />
+              )}
+              Run Audit
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Nav Strip */}
+        <div className="md:hidden border-t border-slate-800/80 px-4 py-1.5 flex items-center gap-4 overflow-x-auto text-xs font-medium">
+          {(
+            [
+              ['workbench', 'Workbench'],
+              ['cluster', 'Cluster'],
+              ['experiment', 'Exp 001'],
+              ['ledger', 'Ledger'],
+              ['tests', 'Tests & Audit'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id)}
+              className={`py-1 whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === id ? 'text-cyan-400 font-semibold' : 'text-slate-400'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
+        {activeTab === 'workbench' && (
+          <div className="space-y-6">
+            {/* Compact Header Metadata Line */}
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-slate-800/80">
+              <div>
+                <h1 className="font-display text-2xl font-bold tracking-tight text-slate-100">
+                  Deterministic Compute Verification Workbench
+                </h1>
+                <p className="text-sm text-slate-400 mt-1">
+                  Blockchain-free CPU verification combining key-versioned HMAC-SHA-256 seeds, Merkle-bound challenges, Ed25519 signatures, and multi-auditor spot-checks.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-slate-400 font-mono shrink-0">
+                <span>Version 0.2</span>
+                <span aria-hidden="true">·</span>
+                <span>scp/v2</span>
+                <span aria-hidden="true">·</span>
+                <span>CPU Quorum Verifier</span>
+              </div>
+            </div>
+
+            {/* Asymmetric Split Console */}
+            <div className="flex flex-col lg:flex-row items-start gap-6">
+              {/* Left Control & Parameter Column */}
+              <aside className="w-full lg:w-[340px] shrink-0 bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-slate-100">
+                    Task & Attack Parameters
+                  </h2>
+                  <span className="text-xs font-mono text-slate-400">
+                    N={numTiles}
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="task-id-input"
+                      className="block text-xs font-medium text-slate-300 mb-1.5"
+                    >
+                      Task Identifier
+                    </label>
+                    <input
+                      id="task-id-input"
+                      type="text"
+                      value={taskId}
+                      onChange={(e) => setTaskId(e.target.value)}
+                      className="w-full bg-[#07090E] border border-slate-800 rounded-md px-3 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-cyan-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="workload-select"
+                      className="block text-xs font-medium text-slate-300 mb-1.5"
+                    >
+                      Workload Adapter
+                    </label>
+                    <select
+                      id="workload-select"
+                      value={workloadType}
+                      onChange={(e) =>
+                        setWorkloadType(e.target.value as WorkloadType)
+                      }
+                      className="w-full bg-[#07090E] border border-slate-800 rounded-md px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                    >
+                      {Object.entries(WORKLOAD_LABELS).map(([k, label]) => (
+                        <option key={k} value={k}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Numerical Reproducibility Profile
+                    </label>
+                    <div className="grid grid-cols-2 gap-1 p-1 bg-[#07090E] border border-slate-800 rounded-md">
+                      <button
+                        type="button"
+                        onClick={() => setProfile('bitwise_deterministic')}
+                        className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                          profile === 'bitwise_deterministic'
+                            ? 'bg-slate-800 text-cyan-400'
+                            : 'text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        Bitwise (A)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setProfile('numerically_tolerant')}
+                        className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                          profile === 'numerically_tolerant'
+                            ? 'bg-slate-800 text-cyan-400'
+                            : 'text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        Tolerant (B)
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="policy-select"
+                      className="block text-xs font-medium text-slate-300 mb-1.5"
+                    >
+                      Verification Policy
+                    </label>
+                    <select
+                      id="policy-select"
+                      value={policy}
+                      onChange={(e) =>
+                        setPolicy(e.target.value as VerificationPolicy)
+                      }
+                      className="w-full bg-[#07090E] border border-slate-800 rounded-md px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                    >
+                      <option value="standard">Standard Spot-Check</option>
+                      <option value="adaptive">Adaptive (Trust-Scaled Sample)</option>
+                      <option value="high_assurance">High Assurance (2x Sample + Replay)</option>
+                    </select>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span className="text-slate-300">Tiles (N)</span>
+                        <span className="font-mono text-cyan-400">{numTiles}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={16}
+                        max={256}
+                        step={16}
+                        value={numTiles}
+                        onChange={(e) => {
+                          const v = Number(e.target.value);
+                          setNumTiles(v);
+                          if (kSample > v) setKSample(v);
+                        }}
+                        className="w-full accent-cyan-400 cursor-pointer"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span className="text-slate-300">Audit Sample (k)</span>
+                        <span className="font-mono text-cyan-400">{kSample}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={2}
+                        max={Math.min(64, numTiles)}
+                        step={2}
+                        value={kSample}
+                        onChange={(e) => setKSample(Number(e.target.value))}
+                        className="w-full accent-cyan-400 cursor-pointer"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-slate-300">Operations per Tile</span>
+                      <span className="font-mono text-slate-200">{workPerTile}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={50}
+                      max={1500}
+                      step={50}
+                      value={workPerTile}
+                      onChange={(e) => setWorkPerTile(Number(e.target.value))}
+                      className="w-full accent-cyan-400 cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-800 space-y-3">
+                    <label
+                      htmlFor="attack-select"
+                      className="block text-xs font-medium text-slate-300"
+                    >
+                      Volunteer Behavior / Attack Vector
+                    </label>
+                    <select
+                      id="attack-select"
+                      value={attackScenario}
+                      onChange={(e) =>
+                        setAttackScenario(e.target.value as AttackScenario)
+                      }
+                      className="w-full bg-[#07090E] border border-slate-800 rounded-md px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                    >
+                      {Object.entries(ATTACK_LABELS).map(([k, label]) => (
+                        <option key={k} value={k}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+
+                    {attackScenario === 'partial_corruption' && (
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-rose-300">Corrupted Tile Fraction (f)</span>
+                          <span className="font-mono text-rose-400">
+                            {Math.round(corruptRatio * 100)}%
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={0.05}
+                          max={0.8}
+                          step={0.05}
+                          value={corruptRatio}
+                          onChange={(e) => setCorruptRatio(Number(e.target.value))}
+                          className="w-full accent-rose-500 cursor-pointer"
+                        />
+                      </div>
+                    )}
+
+                    <label className="flex items-center justify-between pt-1 cursor-pointer">
+                      <span className="text-xs text-slate-300">
+                        Enable Layer 3 Full Replay
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={doFullReplay}
+                        onChange={(e) => setDoFullReplay(e.target.checked)}
+                        className="w-4 h-4 accent-cyan-500 rounded cursor-pointer"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <button
+                  onClick={runSimulation}
+                  disabled={simLoading}
+                  className="w-full py-2.5 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  {simLoading ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Play className="w-4 h-4 fill-current" />
+                  )}
+                  Execute Verification Pipeline
+                </button>
+              </aside>
+
+              {/* Main Viewport */}
+              <div className="flex-1 min-w-0 w-full space-y-6">
+                {simResult ? (
+                  <>
+                    {/* Verdict & Telemetry Strip */}
+                    {(() => {
+                      const meta = statusMeta(simResult.decision.status);
+                      const m = simResult.decision.metrics;
+                      const reductionPct =
+                        m.volunteerMs > 0
+                          ? Math.max(
+                              0,
+                              (1 - m.spotCheckMs / m.volunteerMs) * 100
+                            ).toFixed(1)
+                          : '0.0';
+                      return (
+                        <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-5">
+                          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                            <div className="flex items-start gap-3.5">
+                              <div className={`p-2.5 rounded-md border ${meta.border} ${meta.bg}`}>
+                                {meta.icon}
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-3">
+                                  <span className={`font-mono text-xl font-bold ${meta.text}`}>
+                                    {simResult.decision.status}
+                                  </span>
+                                  <span className="text-xs font-mono text-slate-400">
+                                    {simResult.manifest.taskId} · {simResult.manifest.workloadType}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-slate-300 mt-1">
+                                  {simResult.decision.confidenceNote}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="text-xs font-mono text-slate-400 space-y-1 md:text-right shrink-0">
+                              <div>
+                                Static:{' '}
+                                <span className={simResult.decision.staticOk ? 'text-emerald-400' : 'text-rose-400'}>
+                                  {simResult.decision.staticOk ? 'OK' : 'REJECTED'}
+                                </span>
+                                {' · '}Ed25519:{' '}
+                                <span className={simResult.decision.signatureOk ? 'text-emerald-400' : 'text-rose-400'}>
+                                  {simResult.decision.signatureOk ? 'VALID' : 'INVALID'}
+                                </span>
+                              </div>
+                              <div>
+                                Challenge TTL:{' '}
+                                <span className={simResult.decision.challengeFreshOk ? 'text-emerald-400' : 'text-amber-400'}>
+                                  {simResult.decision.challengeFreshOk ? 'FRESH' : 'EXPIRED'}
+                                </span>
+                                {' · '}Policy:{' '}
+                                <span className="text-cyan-400">{simResult.decision.policy}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 4 Quantitative Telemetry Columns */}
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                              <div className="text-xs text-slate-400">Volunteer Compute</div>
+                              <div className="text-xl font-mono font-semibold text-slate-100 mt-0.5">
+                                {m.volunteerMs.toFixed(2)}{' '}
+                                <span className="text-xs text-slate-400 font-normal">ms</span>
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-xs text-slate-400">Auditor Spot-Check</div>
+                              <div className="text-xl font-mono font-semibold text-cyan-400 mt-0.5">
+                                {m.spotCheckMs.toFixed(2)}{' '}
+                                <span className="text-xs text-slate-400 font-normal">ms</span>
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-xs text-slate-400">Verification Savings</div>
+                              <div className="text-xl font-mono font-semibold text-emerald-400 mt-0.5">
+                                {reductionPct}
+                                <span className="text-xs text-slate-400 font-normal">%</span>
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-xs text-slate-400">P(Detection) Model</div>
+                              <div className="text-xl font-mono font-semibold text-slate-100 mt-0.5">
+                                {(m.theoreticalDetectionWithoutReplacement * 100).toFixed(1)}
+                                <span className="text-xs text-slate-400 font-normal">%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {simResult.decision.auditorConsensus &&
+                            simResult.decision.auditorConsensus.length > 0 && (
+                              <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono">
+                                <span className="text-slate-400">Multi-Auditor Quorum:</span>
+                                {simResult.decision.auditorConsensus.map((aud) => (
+                                  <span key={aud.auditorId} className="text-slate-300">
+                                    {aud.auditorId}:{' '}
+                                    <span
+                                      className={
+                                        aud.status === 'PASS'
+                                          ? 'text-emerald-400 font-semibold'
+                                          : 'text-rose-400 font-semibold'
+                                      }
+                                    >
+                                      {aud.status}
+                                    </span>{' '}
+                                    ({aud.checkedIndices.length} tiles)
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                          {simResult.decision.reasons.length > 0 && (
+                            <div className="pt-3 border-t border-slate-800 space-y-1">
+                              {simResult.decision.reasons.map((reason, idx) => (
+                                <div key={idx} className="text-xs font-mono text-rose-400">
+                                  Failure reason: {reason}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
+                    {/* Tile Checkpoint Matrix & Merkle Inclusion Proof Inspector */}
+                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                      {/* Tile Matrix */}
+                      <div className="xl:col-span-7 bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-semibold text-slate-100">
+                              Tile Audit Matrix ({simResult.checkpointsCount} / {simResult.manifest.numTiles} checkpoints)
+                            </h3>
+                            <p className="text-xs text-slate-400">
+                              Click any sampled tile to inspect its Merkle inclusion proof path.
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
+                            <span className="flex items-center gap-1.5">
+                              <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block" /> Match
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                              <span className="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block" /> Tampered
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                              <span className="w-2.5 h-2.5 rounded-xs bg-slate-800 inline-block" /> Unsampled
+                            </span>
+                          </div>
+                        </div>
+
+                        <div
+                          className="grid gap-1"
+                          style={{
+                            gridTemplateColumns: `repeat(${simResult.manifest.numTiles <= 64 ? 8 : 16}, minmax(0, 1fr))`,
+                          }}
+                        >
+                          {Array.from({ length: simResult.manifest.numTiles }, (_, idx) => {
+                            const spot = simResult.decision.spotCheck;
+                            const isMatched = spot?.matchedIndices.includes(idx);
+                            const isFailed = spot?.mismatchedIndices.includes(idx);
+                            const proofPos = spot?.sampleProofs.findIndex(
+                              (p) => p.leafIndex === idx
+                            ) ?? -1;
+                            const isSelectedProof = proofPos !== -1 && proofPos === selectedProofIdx;
+                            const isMissing = idx >= simResult.checkpointsCount;
+
+                            let cellClass =
+                              'bg-[#07090E] border-slate-800 text-slate-500';
+                            if (isMissing) {
+                              cellClass =
+                                'bg-amber-500/15 border-amber-500/40 text-amber-400';
+                            } else if (isFailed) {
+                              cellClass =
+                                'bg-rose-500/25 border-rose-500 text-rose-300 font-semibold';
+                            } else if (isMatched) {
+                              cellClass =
+                                'bg-emerald-500/20 border-emerald-500/70 text-emerald-300 font-semibold';
+                            }
+
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                disabled={proofPos === -1}
+                                onClick={() => {
+                                  if (proofPos !== -1) setSelectedProofIdx(proofPos);
+                                }}
+                                title={`Tile #${idx}`}
+                                className={`h-7 text-[10px] font-mono border rounded-xs flex items-center justify-center transition-colors ${cellClass} ${
+                                  proofPos !== -1 ? 'cursor-pointer hover:border-cyan-400' : 'cursor-default'
+                                } ${isSelectedProof ? 'ring-2 ring-cyan-400' : ''}`}
+                              >
+                                {idx}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Merkle Proof Inspector */}
+                      <div className="xl:col-span-5 bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-semibold text-slate-100">
+                            Merkle Inclusion Proof
+                          </h3>
+                          {activeProof && (
+                            <span
+                              className={`text-xs font-mono font-semibold ${
+                                activeProof.verified ? 'text-emerald-400' : 'text-rose-400'
+                              }`}
+                            >
+                              Tile #{activeProof.leafIndex} ·{' '}
+                              {activeProof.verified ? 'VERIFIED' : 'INVALID'}
+                            </span>
+                          )}
+                        </div>
+
+                        {activeProof ? (
+                          <div className="space-y-2.5 text-xs font-mono">
+                            <div>
+                              <div className="text-slate-400 mb-0.5">Leaf Checkpoint Hash</div>
+                              <div className="bg-[#07090E] border border-slate-800 rounded px-2.5 py-1.5 text-cyan-300 truncate select-all">
+                                {activeProof.leafHash}
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-slate-400 mb-1">
+                                Sibling Path ({activeProof.siblings.length} levels)
+                              </div>
+                              <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
+                                {activeProof.siblings.map((sib, i) => (
+                                  <div
+                                    key={i}
+                                    className="flex items-center gap-2 bg-[#07090E] border border-slate-800/80 rounded px-2 py-1 text-slate-300"
+                                  >
+                                    <span className="text-slate-500 shrink-0">L{i}</span>
+                                    <span className="truncate">{sib}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-slate-400 mb-0.5">Committed Root</div>
+                              <div className="bg-[#07090E] border border-slate-800 rounded px-2.5 py-1.5 text-emerald-300 truncate select-all">
+                                {activeProof.root}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="h-44 flex items-center justify-center text-xs text-slate-400 border border-slate-800 rounded bg-[#07090E] p-4 text-center">
+                            No spot-check proofs available (audit halted at Layer 1 static validation).
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 7-Stage Protocol Trace & Cryptographic Commitments */}
+                    <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-sm font-semibold text-slate-100">
+                          7-Stage Protocol Execution Trace
+                        </h3>
+                        <span className="text-xs font-mono text-slate-400">
+                          Ed25519 Key: {simResult.volunteerPublicKeyHex.slice(0, 16)}...
+                        </span>
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="border-b border-slate-800 text-slate-400 font-medium">
+                              <th className="py-2 pr-3">Stage</th>
+                              <th className="py-2 pr-3">Message</th>
+                              <th className="py-2 pr-3">Actor</th>
+                              <th className="py-2 pr-3">Summary</th>
+                              <th className="py-2 pr-3">Digest</th>
+                              <th className="py-2 text-right">Time</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/70">
+                            {simResult.protocolTrace.map((msg) => (
+                              <tr key={`${msg.stage}-${msg.type}`} className="hover:bg-slate-800/30">
+                                <td className="py-2.5 pr-3 font-mono text-slate-400">
+                                  0{msg.stage}
+                                </td>
+                                <td className="py-2.5 pr-3 font-mono text-cyan-400 font-medium whitespace-nowrap">
+                                  {msg.type}
+                                </td>
+                                <td className="py-2.5 pr-3 text-slate-300 whitespace-nowrap">
+                                  {msg.actor}
+                                </td>
+                                <td className="py-2.5 pr-3 text-slate-300">{msg.summary}</td>
+                                <td className="py-2.5 pr-3 font-mono text-slate-400 max-w-[140px] truncate">
+                                  {msg.digest}
+                                </td>
+                                <td className="py-2.5 text-right font-mono text-slate-400 whitespace-nowrap">
+                                  +{msg.timestampMs.toFixed(2)} ms
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-xs font-mono">
+                        <div className="bg-[#07090E] border border-slate-800 rounded p-2.5">
+                          <span className="text-slate-400">Seed Commitment: </span>
+                          <span className="text-slate-200 break-all">{simResult.seedCommitment}</span>
+                        </div>
+                        <div className="bg-[#07090E] border border-slate-800 rounded p-2.5">
+                          <span className="text-slate-400">Challenge Commitment: </span>
+                          <span className="text-slate-200 break-all">{simResult.challenge.commitment}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-12 text-center text-sm text-slate-400">
+                    Running initial cryptographic audit simulation...
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'cluster' && <ClusterWorkersView />}
+
+        {activeTab === 'experiment' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+              <div>
+                <h1 className="font-display text-2xl font-bold text-slate-100 flex items-center gap-2">
+                  <FlaskConical className="w-5 h-5 text-cyan-400" />
+                  Experiment 001: Independent CPU Verification
+                </h1>
+                <p className="text-sm text-slate-400 mt-1">
+                  Multi-trial statistical evaluation measuring empirical detection rates, false acceptance, false rejection, and verification cost reduction.
+                </p>
+              </div>
+              <button
+                onClick={runExperiment}
+                disabled={expLoading}
+                className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs rounded-md transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                {expLoading ? (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                )}
+                Run Multi-Trial Experiment
+              </button>
+            </div>
+
+            {/* Experiment Parameter Bar */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0F141E] border border-slate-800 rounded-lg p-4">
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-slate-300">Checkpoints (N)</span>
+                  <span className="font-mono text-cyan-400">{expTiles}</span>
+                </div>
+                <input
+                  type="range"
+                  min={32}
+                  max={256}
+                  step={32}
+                  value={expTiles}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setExpTiles(v);
+                    if (expKSample > v) setExpKSample(v);
+                  }}
+                  className="w-full accent-cyan-400 cursor-pointer"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-slate-300">Sample Size (k)</span>
+                  <span className="font-mono text-cyan-400">{expKSample}</span>
+                </div>
+                <input
+                  type="range"
+                  min={2}
+                  max={Math.min(48, expTiles)}
+                  step={2}
+                  value={expKSample}
+                  onChange={(e) => setExpKSample(Number(e.target.value))}
+                  className="w-full accent-cyan-400 cursor-pointer"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-slate-300">Trials / Scenario</span>
+                  <span className="font-mono text-cyan-400">{expTrials}</span>
+                </div>
+                <input
+                  type="range"
+                  min={5}
+                  max={25}
+                  step={5}
+                  value={expTrials}
+                  onChange={(e) => setExpTrials(Number(e.target.value))}
+                  className="w-full accent-cyan-400 cursor-pointer"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-slate-300">Partial Corrupt (f)</span>
+                  <span className="font-mono text-amber-400">
+                    {Math.round(expCorrupt * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.05}
+                  max={0.6}
+                  step={0.05}
+                  value={expCorrupt}
+                  onChange={(e) => setExpCorrupt(Number(e.target.value))}
+                  className="w-full accent-amber-400 cursor-pointer"
+                />
+              </div>
+            </div>
+
+            {expData && (
+              <>
+                {/* Summary KPIs */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
+                    <div className="text-xs text-slate-400">False Acceptance Rate (FAR)</div>
+                    <div className="text-2xl font-mono font-bold text-slate-100 mt-1">
+                      {(expData.summary.falseAcceptanceRate * 100).toFixed(2)}%
+                    </div>
+                    <div className="text-xs text-slate-400 mt-1">
+                      Research target: &lt; 1.00% under adequate k
+                    </div>
+                  </div>
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
+                    <div className="text-xs text-slate-400">False Rejection Rate (FRR)</div>
+                    <div className="text-2xl font-mono font-bold text-emerald-400 mt-1">
+                      {(expData.summary.falseRejectionRate * 100).toFixed(2)}%
+                    </div>
+                    <div className="text-xs text-slate-400 mt-1">
+                      Genuine deterministic workloads rejected
+                    </div>
+                  </div>
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-4">
+                    <div className="text-xs text-slate-400">
+                      Mean Verification Overhead Reduction
+                    </div>
+                    <div className="text-2xl font-mono font-bold text-cyan-400 mt-1">
+                      {expData.summary.avgOverheadReductionPct.toFixed(1)}%
+                    </div>
+                    <div className="text-xs text-slate-400 mt-1">
+                      CPU time saved vs. independent full replay
+                    </div>
+                  </div>
+                </div>
+
+                {/* Detection Probability Curve */}
+                <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5">
+                  <DetectionCurveChart
+                    data={expData.detectionCurve}
+                    activeK={expKSample}
+                  />
+                </div>
+
+                {/* Scenario Results Table */}
+                <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-5 overflow-x-auto">
+                  <h3 className="text-sm font-semibold text-slate-100 mb-3">
+                    Empirical Trial Results ({expTrials} independent runs per scenario)
+                  </h3>
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-2 pr-4">Scenario</th>
+                        <th className="py-2 pr-4 text-right">PASS / FAIL</th>
+                        <th className="py-2 pr-4 text-right">Empirical Accuracy</th>
+                        <th className="py-2 pr-4 text-right">Theoretical Bound</th>
+                        <th className="py-2 pr-4 text-right">Avg Volunteer</th>
+                        <th className="py-2 pr-4 text-right">Avg Audit</th>
+                        <th className="py-2 text-right">Savings</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/70 font-mono">
+                      {expData.trials.map((row) => (
+                        <tr key={row.scenario} className="hover:bg-slate-800/30">
+                          <td className="py-2.5 pr-4 font-sans text-slate-200 font-medium">
+                            {row.scenario}
+                          </td>
+                          <td className="py-2.5 pr-4 text-right">
+                            <span className="text-emerald-400">{row.passes}</span> /{' '}
+                            <span className="text-rose-400">{row.detectedFailures}</span>
+                          </td>
+                          <td className="py-2.5 pr-4 text-right text-slate-100">
+                            {(row.empiricalRate * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-2.5 pr-4 text-right text-cyan-400">
+                            {row.attackScenario === 'genuine'
+                              ? '100.0%'
+                              : `${(row.theoreticalDetection * 100).toFixed(1)}%`}
+                          </td>
+                          <td className="py-2.5 pr-4 text-right text-slate-300">
+                            {row.avgVolunteerMs.toFixed(2)} ms
+                          </td>
+                          <td className="py-2.5 pr-4 text-right text-cyan-300">
+                            {row.avgSpotCheckMs.toFixed(2)} ms
+                          </td>
+                          <td className="py-2.5 text-right text-emerald-400">
+                            {row.speedupPercent.toFixed(1)}%
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'ledger' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+              <div>
+                <h1 className="font-display text-2xl font-bold text-slate-100">
+                  Append-Only Signed Audit Ledger
+                </h1>
+                <p className="text-sm text-slate-400 mt-1">
+                  Hash-chained verification log signed with Ed25519 auditor keys — tamper-evident without blockchain consensus.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-mono shrink-0">
+                <span
+                  className={
+                    ledgerChainValid ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'
+                  }
+                >
+                  {ledgerChainValid ? '● Hash Chain Intact' : '✖ Chain Broken'}
+                </span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span className="text-slate-400">
+                  Key: {auditorPubKey ? `${auditorPubKey.slice(0, 14)}...` : '—'}
+                </span>
+              </div>
+            </div>
+
+            {/* Filter Bar */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="relative flex-1 max-w-sm">
+                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Filter by task ID, workload, or attack..."
+                  value={ledgerSearch}
+                  onChange={(e) => setLedgerSearch(e.target.value)}
+                  className="w-full bg-[#0F141E] border border-slate-800 rounded-md pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div className="flex items-center gap-1 p-1 bg-[#0F141E] border border-slate-800 rounded-md text-xs font-medium">
+                {(['ALL', 'PASS', 'FAIL', 'INCONCLUSIVE'] as const).map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => setLedgerFilter(st)}
+                    className={`px-3 py-1 rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      ledgerFilter === st
+                        ? 'bg-slate-800 text-cyan-400'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredLedger.length === 0 ? (
+              <div className="bg-[#0F141E] border border-slate-800 rounded-lg p-10 text-center space-y-3">
+                <p className="text-sm text-slate-300">
+                  No audit ledger records match your current filter.
+                </p>
+                <button
+                  onClick={() => {
+                    setLedgerFilter('ALL');
+                    setLedgerSearch('');
+                    setActiveTab('workbench');
+                  }}
+                  className="px-4 py-2 text-xs font-semibold bg-cyan-500 text-slate-950 rounded-md cursor-pointer"
+                >
+                  Open Audit Workbench
+                </button>
+              </div>
+            ) : (
+              <div className="bg-[#0F141E] border border-slate-800 rounded-lg overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-3 px-4">#</th>
+                      <th className="py-3 px-4">Task ID</th>
+                      <th className="py-3 px-4">Workload</th>
+                      <th className="py-3 px-4">Policy</th>
+                      <th className="py-3 px-4">Scenario</th>
+                      <th className="py-3 px-4">Status</th>
+                      <th className="py-3 px-4 text-right">k / N</th>
+                      <th className="py-3 px-4">Entry Hash</th>
+                      <th className="py-3 px-4">Ed25519 Signature</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70 font-mono">
+                    {filteredLedger.map((entry) => {
+                      const sm = statusMeta(entry.status);
+                      return (
+                        <tr key={entry.seq} className="hover:bg-slate-800/30">
+                          <td className="py-2.5 px-4 text-slate-400">{entry.seq}</td>
+                          <td className="py-2.5 px-4 text-slate-100">{entry.taskId}</td>
+                          <td className="py-2.5 px-4 text-slate-300">{entry.workloadType}</td>
+                          <td className="py-2.5 px-4 text-cyan-400">{entry.policy ?? 'standard'}</td>
+                          <td className="py-2.5 px-4 font-sans text-slate-300">
+                            {entry.attackScenario}
+                          </td>
+                          <td className={`py-2.5 px-4 font-semibold ${sm.text}`}>
+                            {entry.status}
+                          </td>
+                          <td className="py-2.5 px-4 text-right text-slate-300">
+                            {entry.kSample}/{entry.numTiles}
+                          </td>
+                          <td className="py-2.5 px-4 text-cyan-300 max-w-[130px] truncate">
+                            {entry.entryHash}
+                          </td>
+                          <td className="py-2.5 px-4 text-slate-400 max-w-[130px] truncate">
+                            {entry.auditorSignature}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'tests' && (
+          <div className="space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+              <div>
+                <h1 className="font-display text-2xl font-bold text-slate-100 flex items-center gap-2">
+                  <FileCode2 className="w-5 h-5 text-cyan-400" />
+                  Live Cryptographic Tests, Security Audit &amp; Blueprint
+                </h1>
+                <p className="text-sm text-slate-400 mt-1">
+                  Executes live verification tests alongside Phase 1 security remediation findings and the v0.2 system architecture.
+                </p>
+              </div>
+              <button
+                onClick={runTests}
+                disabled={testsLoading}
+                className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs rounded-md transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                {testsLoading ? (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                )}
+                Re-run Live Tests
+              </button>
+            </div>
+
+            <div className="bg-[#0F141E] border border-slate-800 rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>
+                  Executed {tests.length} test cases ·{' '}
+                  <span className="text-emerald-400">
+                    {tests.filter((t) => t.status === 'PASS').length} passed
+                  </span>
+                </span>
+                <span>Backend Engine: Node Crypto + Ed25519 + SHA-256 (scp/v2)</span>
+              </div>
+              <div className="divide-y divide-slate-800/80">
+                {tests.map((t) => (
+                  <div
+                    key={t.name}
+                    className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-800/20"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2.5">
+                        {t.status === 'PASS' ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                        )}
+                        <span className="font-mono text-sm font-medium text-slate-100">
+                          {t.name}
+                        </span>
+                        <span className="text-xs font-mono text-slate-400">
+                          · {t.category}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-400 pl-6">{t.description}</p>
+                    </div>
+                    <div className="flex items-center gap-4 pl-6 sm:pl-0 font-mono text-xs shrink-0">
+                      <span
+                        className={
+                          t.status === 'PASS'
+                            ? 'text-emerald-400 font-semibold'
+                            : 'text-rose-400 font-semibold'
+                        }
+                      >
+                        {t.status}
+                      </span>
+                      <span className="text-slate-400 w-16 text-right">
+                        {t.durationMs.toFixed(2)} ms
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {auditFindings.length > 0 && (
+              <section className="space-y-3">
+                <h2 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-cyan-400" />
+                  Phase 1 Code Audit Findings (v0.1 → v0.2)
+                </h2>
+                <div className="bg-[#0F141E] border border-slate-800 rounded-lg divide-y divide-slate-800/80">
+                  {auditFindings.map((f) => (
+                    <div
+                      key={f.id}
+                      className="p-4 flex flex-col md:flex-row md:items-start justify-between gap-3"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2.5 text-xs font-mono">
+                          <span className="text-cyan-400 font-semibold">{f.id}</span>
+                          <span
+                            className={
+                              f.severity === 'CRITICAL'
+                                ? 'text-rose-400 font-semibold'
+                                : f.severity === 'HIGH'
+                                  ? 'text-amber-400 font-semibold'
+                                  : 'text-slate-300'
+                            }
+                          >
+                            {f.severity}
+                          </span>
+                          <span className="text-emerald-400 font-semibold">· {f.status}</span>
+                        </div>
+                        <h3 className="text-sm font-semibold text-slate-100">{f.title}</h3>
+                        <p className="text-xs text-slate-400 leading-relaxed">{f.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {blueprint && (
+              <div className="space-y-8 pt-4 border-t border-slate-800/80">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-cyan-400" />
+                  <h2 className="font-display text-xl font-bold text-slate-100">
+                    Master System Blueprint &amp; Organization (v0.2)
+                  </h2>
+                </div>
+
+                {/* 7 Primary Modules */}
+                <section className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-200">
+                    01. Seven Primary System Modules
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {blueprint.modules.map((mod) => (
+                      <div
+                        key={mod.id}
+                        className="bg-[#0F141E] border border-slate-800 rounded-lg p-4 space-y-2"
+                      >
+                        <div className="flex items-center justify-between text-xs font-mono">
+                          <span className="text-cyan-400 font-semibold">{mod.id}</span>
+                          <span className="text-slate-500">{mod.package}</span>
+                        </div>
+                        <h4 className="text-sm font-semibold text-slate-100">{mod.name}</h4>
+                        <p className="text-xs text-slate-400 leading-relaxed">
+                          {mod.responsibility}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* 5 Departments */}
+                <section className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-200">
+                    02. Multidisciplinary Engineering Organization
+                  </h3>
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg divide-y divide-slate-800/80">
+                    {blueprint.departments.map((dept) => (
+                      <div
+                        key={dept.code}
+                        className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-2"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="text-xs font-mono text-cyan-400">
+                            {dept.code} · {dept.head}
+                          </div>
+                          <div className="text-sm font-semibold text-slate-100">
+                            {dept.name}
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-400 md:max-w-xl">{dept.focus}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Threat Model Matrix */}
+                <section className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-200">
+                    03. Adversarial Threat Model &amp; Defenses
+                  </h3>
+                  <div className="bg-[#0F141E] border border-slate-800 rounded-lg overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-800 text-slate-400">
+                          <th className="py-3 px-4">Threat Vector</th>
+                          <th className="py-3 px-4">Attack Mechanism</th>
+                          <th className="py-3 px-4">Architectural Defence</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/70">
+                        {blueprint.threats.map((t) => (
+                          <tr key={t.threat} className="hover:bg-slate-800/20">
+                            <td className="py-3 px-4 font-semibold text-slate-200 whitespace-nowrap">
+                              {t.threat}
+                            </td>
+                            <td className="py-3 px-4 text-slate-400">{t.attack}</td>
+                            <td className="py-3 px-4 text-cyan-300">{t.defence}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      {/* Quiet Footer */}
+      <footer className="border-t border-slate-800/80 py-5 px-6 text-center text-xs text-slate-500">
+        Spot-Check Proof Research Prototype · Blockchain-Free Computational Integrity
+      </footer>
+    </div>
+  );
+}

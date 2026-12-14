@@ -1,0 +1,553 @@
+{
+  "workers": [
+    {
+      "workerId": "worker-alpha",
+      "label": "Node Alpha (x86_64 CPU)",
+      "publicKeyHex": "5781a2fce5381a9770192b4cfa46ade4ee3a198ffeb79b69042c54bcf56ce418",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAV4Gi/OU4GpdwGStM+kat5O46GY/+t5tpBCxUvPVs5Bg=\n-----END PUBLIC KEY-----\n",
+      "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIPvwVwy2jACGmS1i9flmXcFy60a5cbMvQ2U/NRrviqfv\n-----END PRIVATE KEY-----\n",
+      "status": "ONLINE",
+      "lastHeartbeatAt": 1797261595981,
+      "tasksCompleted": 1,
+      "passedTasks": 1,
+      "failedTasks": 0,
+      "inconclusiveTasks": 0,
+      "timeouts": 0,
+      "avgLatencyMs": 105.48,
+      "reputationScore": 1,
+      "trustTier": "TRUSTED"
+    },
+    {
+      "workerId": "worker-beta",
+      "label": "Node Beta (ARM64 CPU)",
+      "publicKeyHex": "638ea23c7e6d9adaf9313f3d93e0ea327d4a4a0eacf9412595957a24082f20d0",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAY46iPH5tmtr5MT89k+DqMn1KSg6s+UEllZV6JAgvINA=\n-----END PUBLIC KEY-----\n",
+      "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIN4OY2HR/Z3qt92OyZM9oXcg8VKDLXODcNgo4Yaein9y\n-----END PRIVATE KEY-----\n",
+      "status": "ONLINE",
+      "lastHeartbeatAt": 1797261595982,
+      "tasksCompleted": 0,
+      "passedTasks": 0,
+      "failedTasks": 0,
+      "inconclusiveTasks": 0,
+      "timeouts": 0,
+      "avgLatencyMs": 0,
+      "reputationScore": 1,
+      "trustTier": "TRUSTED"
+    },
+    {
+      "workerId": "worker-gamma",
+      "label": "Node Gamma (Untrusted Edge)",
+      "publicKeyHex": "d1068fc8a0f8675e128200942c1b6ef6a21598036aa3c707dcacc1bc88a55a2e",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0QaPyKD4Z14SggCULBtu9qIVmANqo8cH3KzBvIilWi4=\n-----END PUBLIC KEY-----\n",
+      "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIFHBuXVYwep1Y09Ft3DACGC2fkR/NHlhSJtOuXZUgMcF\n-----END PRIVATE KEY-----\n",
+      "status": "ONLINE",
+      "lastHeartbeatAt": 1797261595983,
+      "tasksCompleted": 0,
+      "passedTasks": 0,
+      "failedTasks": 0,
+      "inconclusiveTasks": 0,
+      "timeouts": 0,
+      "avgLatencyMs": 0,
+      "reputationScore": 1,
+      "trustTier": "TRUSTED"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "scp-mxnf5le7-4a21",
+      "state": "VERIFIED",
+      "createdAt": "2026-12-14T15:20:04.495Z",
+      "leaseExpiresAt": 1797261904495,
+      "assignedWorkerId": "worker-alpha",
+      "manifest": {
+        "protocolVersion": "scp/v2",
+        "taskId": "scp-mxnf5le7-4a21",
+        "workloadType": "raytrace_tile",
+        "workloadVersion": "0.2.0",
+        "numTiles": 32,
+        "workPerTile": 250,
+        "profile": "bitwise_deterministic",
+        "keyId": "k-mxnf5eth"
+      },
+      "taskNonceHex": "4fa7e2b31e0b28d3e7b2bd1183ec85ef",
+      "seedCommitment": "aebf53b1bff9a99361641e8ec08aa0d620115dbc7f806f9156f4f644c7df0570",
+      "policy": "adaptive",
+      "baseKSample": 6,
+      "attackScenario": "genuine",
+      "retryCount": 0,
+      "cancelReason": null,
+      "submittedAt": "2026-12-14T15:20:04.603Z",
+      "merkleRoot": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+      "finalOutputHash": "66802038d6772414e6efd8c875e5e2a05c0cad2f74f8c684d8f386acde286643",
+      "volunteerSignatureHex": "75612049f407f0070ff0fb9b16b790fc2038552fed8087f4c50455c7868743f2122e4fbcb8fa0e7a421c0b9505977dba6a62efe6ec60323d2fb128f1ec444409",
+      "checkpoints": [
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 0,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 0,
+          "inputCommitment": "2389e410437831b1a7a6d3a90bfcfda03cac2841fae4a23deb60bd21240783d2",
+          "outputCommitment": "6502a6c81eab99778836d21ae648f0cf82b190f82ad3cf47ba3814786c98d61e",
+          "stateCommitment": "0a91a8fd1d9f60118f7aae5d7145b6ee52b2fb80ac5743b55cea193d0985d60c"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 1,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 1,
+          "inputCommitment": "5c2b87ef618901a5f5e01415832ec171d5601b0d676f2e897a2afb6103155c1b",
+          "outputCommitment": "1b0666ea2f079534666187af4f9dd59f313e08578d87890800c2a64c671ffebd",
+          "stateCommitment": "e4d66c1c029d0d09474c0eb0cbed1425a7ca0472195726c1cd4ebf1d445b5702"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 2,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 2,
+          "inputCommitment": "0a8dae0d9d044d63cc5c7b274ffa34dd9ee634a03632c9014c6746e25f996a3a",
+          "outputCommitment": "123c6203d2a5cd6603073a6988dcf2017e9a3e52c6fbbb496189449699ab9d8f",
+          "stateCommitment": "6c5cb10bf003df2093bd7543c18059ec454ff4c6e89c3c6ef3c229c84bf77f74"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 3,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 3,
+          "inputCommitment": "25b722c6f5f929d31759a496e14d4ebbf327d59ba8c7b1a69205373dcb37650e",
+          "outputCommitment": "cd783ad6dc4f970d67a8aa3572edd21b336e204e768002ca58c44e5fc75b1767",
+          "stateCommitment": "fc3af71f80d9a510ad0299c20859452420fae3225d0487c7fc4221cbe84cc7d3"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 4,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 4,
+          "inputCommitment": "d3a08b1242e543d341a21568393266a06664a0833e5bae0fbf8c88dcbbe10cac",
+          "outputCommitment": "33bc1c4e69efc3894add4ffcd4d6c470f3ce796f66c6e1fc537a8ff83c6375a0",
+          "stateCommitment": "dda66799de223024dea51a516a3cace7366f556537b922e07ae2966417a468e0"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 5,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 5,
+          "inputCommitment": "57cc48ead4864749dcbd34263a45ad5fc346995f27a62eb5d442ef0f3794fd08",
+          "outputCommitment": "f345b641ba23f5a765c4ebe115e416ed2a67110760d3972e7fe545fcb7a03169",
+          "stateCommitment": "2a525c1e23a757a9169b01d2793fcb75c5aea5b93cb851d961e5bc52d371d79c"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 6,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 6,
+          "inputCommitment": "f7d624a124ec4593d5a826b9a2e6b73fd6377b25bb7c9b621dee4c21c0d6d9b1",
+          "outputCommitment": "200c83ce18b0165f5788f867bab9212c5b936330af6f032d9d52552fb8be9004",
+          "stateCommitment": "a858f6e3f0b1d53b50bda3a7fa4f1a4aba150591a03f1ef2040b0102ab832909"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 7,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 7,
+          "inputCommitment": "43d488f5bbfd5a3e683b96c46d9c3406997ba534635b57c65d5b3e723fe6c07a",
+          "outputCommitment": "c3bdab11466190bd266a438bf2cc8521e12dfaa576d5e2550b7a5ba94cce962f",
+          "stateCommitment": "f5430ded3e538daf7b7772ec825093ce3af1cdff2976f3b2b456ada2194d5348"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 8,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 8,
+          "inputCommitment": "fc70e1d91169a9904234d3ab9224146391e74c7a05b1b7e78a6a25d4453f0f1d",
+          "outputCommitment": "6fe32b2ca7cca56969682ab8cd867dbd81948c5db65cbb8155ac29822b6d954b",
+          "stateCommitment": "b05bb870064c85ea4017b17cb362413244879cfe40f0dc74c8320e1a69d80901"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 9,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 9,
+          "inputCommitment": "2d48481568b8b5c02373c58919a21100110ebe94164c0e034267fb3a68598b76",
+          "outputCommitment": "0644f46fb1e821bdbec3f751bc79efb1eaf2f5e0b9e4ecb2ec619b38e3f9a934",
+          "stateCommitment": "13b15187d52089f6c2fb5fb274deb09cc5254cafa754d918f10cc5f29eae861e"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 10,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 10,
+          "inputCommitment": "988b3640fb75dfc8bdca95d0b5f77e92f231e8cd33939d586a1d48f0e5fca838",
+          "outputCommitment": "0780fe9b8676ea064dfd66337a07141f178878b32d694f4222c4504922c4da80",
+          "stateCommitment": "68ff2cc54a0ab05a3f7e6f01a9704337a256a53bcb2f2aa4e68b4fe819677207"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 11,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 11,
+          "inputCommitment": "140e014d03b504e2d2fe868eeb98a4880d90c434dbc5901385830bfdce7b6f6f",
+          "outputCommitment": "87a78dab6c081ea58e188aab01d385aef00d5d9f189c41eac0209faa8b16780a",
+          "stateCommitment": "052991d6bbc2e98535d2071fb5a3bc83f853800f740f218477c983bf6523b886"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 12,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 12,
+          "inputCommitment": "591a748cd55095d51652fceb7a4a95b498655c3e907ff86292793054d8e855ff",
+          "outputCommitment": "cca5d59fbdf2bd003a6b46c30de7c963a0dcf3187b11d0e451080b1eb5e356df",
+          "stateCommitment": "7bde387e6a0b3e8d5c35ad528d1f497d6a00d469634601838f05a6e30113a236"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 13,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 13,
+          "inputCommitment": "9a7c8a41b32ea07fe3c8a8c0cbe402a2cb44d9c2ae30cc83ec19baa4e9bb05da",
+          "outputCommitment": "6b9561850157eae6e1e1455502d3daf488b006b52e70fdca0430593c2c394021",
+          "stateCommitment": "5a02f42ea8122f436e41306a0f267be69face0a8a3081f912d77fe76da4828b7"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 14,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 14,
+          "inputCommitment": "34f06ea13682f6fc358c16e5c264bc2523f671ba97cc93086995ecf84b3285b1",
+          "outputCommitment": "5222bf0443c57c2627cd4a0c5b62fc0d2fbc909813ad20926ac1021e933652c1",
+          "stateCommitment": "be828aa8b2848bcafabf345004405c1dc8dd19ab88366119bfa615188a653459"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 15,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 15,
+          "inputCommitment": "481c68cba2931c917318586d3a9d3c16f0eff38550ebd353eba672f6c63e9f26",
+          "outputCommitment": "03bc47a9970d147d420276a1d3b0d06aedc039b65a71b8aa49edcc88e411a357",
+          "stateCommitment": "dbcd52c7a77333d1fbbe26383757aace293ecd5327029dac05e097dd11f320e4"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 16,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 16,
+          "inputCommitment": "64f2927195fcf4c2059b22652bcc1bd374be22aa88b9fcd380d467df795e38a2",
+          "outputCommitment": "9b46c50d206c3abae733b8fcbab733ba12a96041a8aa43124d0fcf4110984ea7",
+          "stateCommitment": "8675498e0523ba315f10c9fe4be12b3026594c1d856f8ea49968b71005b2dbaf"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 17,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 17,
+          "inputCommitment": "996e2dccda05053ceab12f3b2fed7a4343c5e64cf9248297888c3f1bf4f6192e",
+          "outputCommitment": "effda619a4fb4dcc538fdea06bc298461f0e6dad5ec0d6270827cb8c235e4c86",
+          "stateCommitment": "f15c89386677615b261bc8d0350096f1fb177c59fc4174635fba00436d876e55"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 18,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 18,
+          "inputCommitment": "6281efe5079f6d4d7fbb3d476d3517970149b70cfa77e9d50a104d220e314a8a",
+          "outputCommitment": "b87c01a7b9e0feb11a9f8118edf1b6e5c675b9df33878cc641d23945196fb5e6",
+          "stateCommitment": "971c48d1bcbf892677856894cdbd8c00bf526ab9dc9742ee4455ad147682c90e"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 19,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 19,
+          "inputCommitment": "8d6cb2fa5b0681a2c07a0e2cb5a294719b8d6c14b8603a2ba01e5b7ccdbe67fa",
+          "outputCommitment": "4d432cedcf62e0e26f033401e76002eeca8dd569f48cf8436d341a4ef1e35803",
+          "stateCommitment": "d7973d9cf995d60290ce3503d039b89947c88a2f4af062b2b1ba7b6b019a41d0"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 20,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 20,
+          "inputCommitment": "84a479220bad1eda6ddf9186255025d6a4d7bb7b7fc744abc4c3c01dfa677890",
+          "outputCommitment": "2c3ecd10450ce02893c0132db628b2d49bd34979401f4edfb853b504d382d398",
+          "stateCommitment": "d399b8ce5e67d087156359e25b4e3316683c2b83ba52e0f684f02c348bdd28b5"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 21,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 21,
+          "inputCommitment": "85189319c114573f6e1a680f578d4c440df78b1f0274c23ee58711149209674c",
+          "outputCommitment": "24ebcab76d41a76cf8dfa406c7066fc6fa1dc66fa1b8a4bc9afc001b63efd13f",
+          "stateCommitment": "585d9806643d2cbab0855248352f2a311688a79332396b8f5e3d7061ad5ff2c4"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 22,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 22,
+          "inputCommitment": "cc36a06015a324b702ba9022551b1e209b251071deae36eb0a6f175742c5d80b",
+          "outputCommitment": "8c8e605dcc13d7ac6e5f082eec5f2363e0678904f0618af8e4c6290e68c5ac6c",
+          "stateCommitment": "65f29d1e279728bed9d83711a2e777806e76704e211099293034e8f3cd90128c"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 23,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 23,
+          "inputCommitment": "486257b4ba50bedf8f787763ee42e73578de2bc55a24babc70a10620c82c3cfc",
+          "outputCommitment": "7bf95068466554c96fc6772760a4bb437b359cca9d47b84148b73361e2b1bc4f",
+          "stateCommitment": "1dbb217f6741f871c27eafd10a2b8f0ca788f6c355611617c18b97580fada65f"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 24,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 24,
+          "inputCommitment": "51960acad8e4e8bd40bcbff7c1d437d4b1b17923f42f7b79f807a44b20805402",
+          "outputCommitment": "128463e3b44b94f9fef3190db04004028db5cd5fb4851ed053a1dbc1df92c1db",
+          "stateCommitment": "1a67cfaf0ac38b37a336e92f096f85eaf4b3e26bf8247082d5a74df97ff6462d"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 25,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 25,
+          "inputCommitment": "da0e56c751dbb8f901f3e8e8ee496fc81222ba67980d3cd0706be1490e9ac08b",
+          "outputCommitment": "f67b0157d479d20016f58b038ca008430adf972df60310f8a2dff0929870084c",
+          "stateCommitment": "01b4d727ffd36af6d7ff8a091e21ab3322d6cd19264a5d5246023edb3b5149f3"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 26,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 26,
+          "inputCommitment": "3d488030d2ba3cc2d1c447c621694afb75bdd6863cc920838c4e92e7ee4a667f",
+          "outputCommitment": "f5d0cae93ae6fa8f6be2e3ed06ff2adb08c5e40f86ba30a79938b0bbeb8a5c56",
+          "stateCommitment": "a00ce2bcd5b3acb8c26dde73e1d19969bdac002131aee3b7006233f5b6203055"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 27,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 27,
+          "inputCommitment": "dd2b8739163b2669b92efbf2c4db635d1f648788ebd9856f54cb5e4aafd208ee",
+          "outputCommitment": "a5631850253c5fc59dcdc3bc3c539d64b178644973b8598f93d5e1159f022c9d",
+          "stateCommitment": "015a23603b68bf2bf2df752b0e1322c9085273360fc691f83d18af675fb9a1fd"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 28,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 28,
+          "inputCommitment": "1cdecfd10b9aca28fb37cfba6933d71ae4c2383ed8ac4d182c036d8ddec7202b",
+          "outputCommitment": "973f906e2ce398884907099c92a340670a62439ed605790f5fcbe63023bb4fca",
+          "stateCommitment": "547de2e7ad6ebe147083500daf22384b38cb15855ade194e7bc47598eb9d06e9"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 29,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 29,
+          "inputCommitment": "beb74ddcf54c3c55288aa3bf550dee74a249348be3223bbe4db72c435e562190",
+          "outputCommitment": "ff4da62d0441cd3b47556011176619772c6e309eaa1f9dcac6686f68034b3269",
+          "stateCommitment": "0099370544838006f487ed11a2acadb9b65ed2f8545506a28e9d53fd41ac3b0b"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 30,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 30,
+          "inputCommitment": "20f53a1807bfc598521891a59eb4246cffbdf4a79decf94e6c9af54e6b8fd603",
+          "outputCommitment": "591f2032a6b7a8a851b76de88ca3c481213f7c3a670471cceb30021ae06271a8",
+          "stateCommitment": "8b4febf9bce3c25bc33f7a903ca7c4ed29fbfce54b6888c6414bcb14db75cedb"
+        },
+        {
+          "taskId": "scp-mxnf5le7-4a21",
+          "checkpointId": 31,
+          "workloadVersion": "0.2.0",
+          "tileIndex": 31,
+          "inputCommitment": "658c525d30e3d7682c24a580e89481b05800508149830df349fe679f6adfcf27",
+          "outputCommitment": "d5dda9dd0abed1df8e41c3424e409d19254cf79edb5e3ea141b695758010b6c0",
+          "stateCommitment": "c80ba6b66da6eb3fe61cd435c77fe9b122e6813184dabd93e9033a9272697b9e"
+        }
+      ],
+      "volunteerMs": 105.481,
+      "corruptedCount": 0,
+      "challenge": {
+        "taskId": "scp-mxnf5le7-4a21",
+        "merkleRoot": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+        "challengeSecret": "c956278672dfa06f4a1d78786f35e2e3e9c5ac405c43cf6abb2a094d25c4aa79",
+        "commitment": "64929e6588f919952dce710c4f9451e24657a642eeff6f8eaff399fa0f9cd6c8",
+        "k": 6,
+        "issuedAt": 1797261604603,
+        "expiresAt": 1797261904603
+      },
+      "decision": {
+        "taskId": "scp-mxnf5le7-4a21",
+        "protocolVersion": "scp/v2",
+        "policy": "adaptive",
+        "status": "PASS",
+        "staticOk": true,
+        "signatureOk": true,
+        "merkleRootOk": true,
+        "challengeFreshOk": true,
+        "spotCheck": {
+          "selectedIndices": [
+            12,
+            18,
+            19,
+            26,
+            28,
+            30
+          ],
+          "matchedIndices": [
+            12,
+            18,
+            19,
+            26,
+            28,
+            30
+          ],
+          "mismatchedIndices": [],
+          "merkleProofsVerified": 6,
+          "merkleProofsFailed": 0,
+          "sampleProofs": [
+            {
+              "leafIndex": 12,
+              "leafHash": "911849e2d804a883749c82774824dc2530b1220b2dc9920c3b1188df6a54a806",
+              "siblings": [
+                "465854b840f3d53b2f2575d7affd17457b2413c2acb46f41b89e929c11298419",
+                "0ae6bdde91aaa0334564c410cda7b3f992aa7630577568202c320d25d466bf00",
+                "d10db3750a0ee766756c326d8900d59da43ae4c797cd2f4e01570a88d87d11f7",
+                "9e28cc1f2f5496092deaf51276fe2aedab7d72141b87050758dcafc5e59b0358",
+                "55217de3c3ef884ca095c64052ab808d3a9cf30226b2cd55e93acf4bbd38ebe1"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            },
+            {
+              "leafIndex": 18,
+              "leafHash": "a8d164a36889e575a90770467d724355a3ca89efe9999bb3ae714902aef7e345",
+              "siblings": [
+                "ad2afab3050b4a138119120cce30661e5b055bb18ff22a7264b994f15da4bb1d",
+                "99949bc3d881ebcf90115d92d1d059b792ad2071e90bc14ebe6d036b5c41fed0",
+                "9476014479005a7c335cb16e122d5efbf83143b9e52514ef06ff30caf3d5735b",
+                "068a1f54420afc8cebf6259a9619f501f75325926e89bc0b9036c6b5b4f96212",
+                "daadf45dfd5c2283a1967c5d9b773552d1272a120bdcaab6e158574a440b6ef6"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            },
+            {
+              "leafIndex": 19,
+              "leafHash": "ad2afab3050b4a138119120cce30661e5b055bb18ff22a7264b994f15da4bb1d",
+              "siblings": [
+                "a8d164a36889e575a90770467d724355a3ca89efe9999bb3ae714902aef7e345",
+                "99949bc3d881ebcf90115d92d1d059b792ad2071e90bc14ebe6d036b5c41fed0",
+                "9476014479005a7c335cb16e122d5efbf83143b9e52514ef06ff30caf3d5735b",
+                "068a1f54420afc8cebf6259a9619f501f75325926e89bc0b9036c6b5b4f96212",
+                "daadf45dfd5c2283a1967c5d9b773552d1272a120bdcaab6e158574a440b6ef6"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            },
+            {
+              "leafIndex": 26,
+              "leafHash": "add3187e1986f369850a3210db0fb6a108ebadf241f67eb0a8a22f8f22adfed4",
+              "siblings": [
+                "87f0ce2c8781789d1ce976f5795ccf694f05159ec09ec3ff87ce6d9996e2a5b7",
+                "60ac87ae2562db6d5df3db504c3f38003c92a5cafdcc565576aea8d9f2403476",
+                "e88f946900031035dcd5bb8ebc83813089e1ad7a2625caa5942de864bae70ebd",
+                "7316f675093b8cfa3947ba971bb34db4a71ff1b80d856343621c00e1616c67de",
+                "daadf45dfd5c2283a1967c5d9b773552d1272a120bdcaab6e158574a440b6ef6"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            },
+            {
+              "leafIndex": 28,
+              "leafHash": "62413cc69a10fa383340abae22af885e3d176cf4788fdb5340b9920b2ebf0a6c",
+              "siblings": [
+                "c8328bb9c57d869e67c8dc886e9094af39b70b6e33be5a099fea04f8868588d0",
+                "06643e6bc3ea1d63ffb56bcae60203c70a69462c6041e6f78df0aec34aee95e6",
+                "2831d0ebfd1169706f45f71dbde29c67997ed0040847e77f993e729bf09707ec",
+                "7316f675093b8cfa3947ba971bb34db4a71ff1b80d856343621c00e1616c67de",
+                "daadf45dfd5c2283a1967c5d9b773552d1272a120bdcaab6e158574a440b6ef6"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            },
+            {
+              "leafIndex": 30,
+              "leafHash": "d0ecc4f3ce7d6679bcdb4e6f8e1c45b4296f41b1c48e9bc002f6fb7e297e4675",
+              "siblings": [
+                "1d22cce8153b4163ad8191c8417a047987c03b0baa04df7e1ce982ba7aa52590",
+                "c5d2925fe0da447e382d67ae43545d2c4c6e03fcdc3804e4b685ac933e170366",
+                "2831d0ebfd1169706f45f71dbde29c67997ed0040847e77f993e729bf09707ec",
+                "7316f675093b8cfa3947ba971bb34db4a71ff1b80d856343621c00e1616c67de",
+                "daadf45dfd5c2283a1967c5d9b773552d1272a120bdcaab6e158574a440b6ef6"
+              ],
+              "root": "2254863f0c1dd39b639d385f9ca6d87d356f1193c959abc5736bc06e6b2bacfc",
+              "verified": true
+            }
+          ],
+          "allMatched": true,
+          "details": "All 6 sampled tiles verified via Merkle inclusion and independent recomputation."
+        },
+        "auditorConsensus": [
+          {
+            "auditorId": "auditor-alpha",
+            "status": "PASS",
+            "checkedIndices": [
+              12,
+              18,
+              19,
+              26,
+              28,
+              30
+            ],
+            "mismatchedIndices": []
+          },
+          {
+            "auditorId": "auditor-beta",
+            "status": "PASS",
+            "checkedIndices": [
+              12,
+              18,
+              19,
+              26,
+              28,
+              30
+            ],
+            "mismatchedIndices": []
+          }
+        ],
+        "fullReplayOk": null,
+        "reasons": [],
+        "confidenceNote": "Static validation + multi-auditor spot-check of 6 tiles passed.",
+        "verifiedAt": "2026-12-14T15:20:04.606Z",
+        "metrics": {
+          "volunteerMs": 105.481,
+          "staticValidationMs": 2.603,
+          "spotCheckMs": 2.692,
+          "fullReplayMs": null,
+          "overheadRatio": 0.0255,
+          "theoreticalDetectionWithReplacement": 0,
+          "theoreticalDetectionWithoutReplacement": 0
+        }
+      }
+    }
+  ],
+  "taskOrder": [
+    "scp-mxnf5le7-4a21"
+  ],
+  "securityAlerts": [
+    {
+      "id": "alt-mxnf5lhq-dc8e",
+      "timestamp": "2026-12-14T15:20:04.622Z",
+      "severity": "HIGH",
+      "category": "WORKER_AUTH_REJECTED",
+      "message": "worker-alpha: Missing signed worker authentication headers",
+      "workerId": "worker-alpha"
+    }
+  ]
+}

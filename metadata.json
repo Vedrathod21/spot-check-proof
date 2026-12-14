@@ -1,0 +1,5 @@
+{
+  "name": "Spot-Check Proof",
+  "description": "Blockchain-free computational verification system with deterministic seeds, Merkle checkpoints, unpredictable challenges, and independent audits.",
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

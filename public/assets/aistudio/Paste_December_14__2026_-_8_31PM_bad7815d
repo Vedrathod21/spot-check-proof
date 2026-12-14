@@ -1,0 +1,1301 @@
+⚪ SPOT-CHECK PROOF
+
+ADVANCED MASTER ENGINEERING TEAM & TECHNICAL BLUEPRINT
+
+Research-Grade Project Specification — Version 0.1
+
+---
+
+1. PROJECT OVERVIEW
+
+Project Name: Spot-Check Proof
+
+Project Category: Distributed Computing Verification, Deterministic Computation & Computational Integrity
+
+Primary Mission:
+
+Develop a blockchain-free computational verification system that can independently determine whether a volunteer node has genuinely produced a valid computational result or submitted fake, incomplete, fabricated, corrupted, precomputed or manipulated output.
+
+The system must use deterministic seeds, reproducible random sequences, unpredictable audit challenges, independent verification nodes and cryptographic evidence.
+
+Primary Requirements:
+
+- Workload: Mixed computational workloads.
+- Hardware: CPU-only execution.
+- Verification: Hybrid verification.
+- Target: Research-grade prototype.
+- Architecture: Independent volunteer and auditor nodes.
+- Blockchain: Not required.
+- Security: Cryptographic evidence and independent auditing.
+- Main Objective: Detect invalid and dishonest computation with measurable confidence.
+
+Core Principle:
+
+A volunteer's claim is not proof. Every submitted computation must be independently challenged, reproduced or validated through verifiable evidence.
+
+Important Research Limitation:
+
+Software-only verification cannot universally prove that a particular physical CPU executed every claimed instruction. Spot-Check Proof will focus on computational correctness, execution consistency, unpredictable challenges and independent verification rather than claiming absolute hardware execution proof.
+
+---
+
+2. ADVANCED MASTER ENGINEERING ORGANIZATION
+
+The organization will contain five major departments.
+
+DEPARTMENT 01: RESEARCH & INNOVATION
+
+Department Head: Computational Verification Research Director
+
+Specialist Roles
+
+1. Deterministic Computing Researcher
+2. Distributed Systems Researcher
+3. Random Number Generation Engineer
+4. Cryptographic Research Engineer
+5. Computational Mathematics Specialist
+6. Reproducible Algorithms Specialist
+7. Statistical Sampling Specialist
+8. Verifiable Computation Researcher
+9. Numerical Precision Engineer
+10. Anti-Cheating Research Specialist
+
+Core Responsibilities
+
+- Research deterministic computation.
+- Develop seed-generation algorithms.
+- Investigate reproducible random sequences.
+- Research PRNG algorithms.
+- Develop random-step auditing methods.
+- Research probabilistic verification.
+- Investigate blockchain-free trust architectures.
+- Study verifiable computation.
+- Analyze verification probability.
+- Develop new anti-cheating methods.
+- Research cross-platform computational consistency.
+- Produce scientific reports and experimental findings.
+
+DEPARTMENT 02: CONCEPT & CREATIVE DESIGN
+
+Department Head: Protocol Architecture Director
+
+Specialist Roles
+
+1. Distributed Systems Architect
+2. Software Architecture Engineer
+3. Verification Protocol Designer
+4. Challenge-Response Protocol Designer
+5. Workflow Architecture Designer
+6. API Architecture Designer
+7. System Integration Architect
+8. Technical Documentation Architect
+9. Task Distribution Designer
+10. User Experience Designer
+
+Core Responsibilities
+
+- Design complete system architecture.
+- Design volunteer-auditor communication.
+- Develop task lifecycle.
+- Design challenge-response mechanisms.
+- Design verification workflows.
+- Develop evidence formats.
+- Design API specifications.
+- Define protocol message structures.
+- Design audit reporting.
+- Maintain technical documentation.
+
+DEPARTMENT 03: TECHNICAL ENGINEERING
+
+Department Head: Chief Software Engineering Officer
+
+Specialist Roles
+
+1. Python Backend Engineer
+2. Rust Systems Engineer
+3. C++ Computational Engineer
+4. CPU Computing Specialist
+5. Distributed Computing Engineer
+6. Cryptography Engineer
+7. Backend Infrastructure Engineer
+8. Database Engineer
+9. API Developer
+10. Containerization Engineer
+11. Deterministic Execution Engineer
+12. Rendering Engine Engineer
+13. Scientific Computing Engineer
+14. Evidence Generation Engineer
+15. Independent Auditor Engine Developer
+
+Core Responsibilities
+
+- Develop the core software.
+- Implement the deterministic seed engine.
+- Implement PRNG.
+- Build the CPU execution engine.
+- Develop volunteer nodes.
+- Develop independent auditor nodes.
+- Implement checkpoint generation.
+- Develop hash and Merkle commitments.
+- Build the verification engine.
+- Develop APIs.
+- Integrate databases.
+- Implement secure communication.
+- Develop the audit report generator.
+
+DEPARTMENT 04: TESTING, SAFETY & QUALITY
+
+Department Head: Independent Verification Director
+
+Specialist Roles
+
+1. Software QA Engineer
+2. Security Researcher
+3. Adversarial Testing Engineer
+4. Anti-Cheating Testing Specialist
+5. Reproducibility Engineer
+6. Algorithm Validation Engineer
+7. Penetration Testing Engineer
+8. Performance Testing Engineer
+9. Cross-Platform Testing Engineer
+10. Statistical Validation Specialist
+
+Core Responsibilities
+
+- Test genuine computational submissions.
+- Test fabricated outputs.
+- Detect corrupted checkpoints.
+- Validate deterministic seeds.
+- Validate PRNG reproducibility.
+- Test challenge-response security.
+- Test replay attack resistance.
+- Test tampering detection.
+- Conduct adversarial simulations.
+- Measure false acceptance rates.
+- Measure false rejection rates.
+- Validate cross-platform consistency.
+- Perform independent security reviews.
+
+DEPARTMENT 05: PRODUCTION & PROJECT MANAGEMENT
+
+Department Head: Technical Project Manager
+
+Specialist Roles
+
+1. Technical Project Manager
+2. DevOps Engineer
+3. Release Engineer
+4. Integration Engineer
+5. Database Operations Engineer
+6. Monitoring Engineer
+7. Infrastructure Engineer
+8. Documentation Engineer
+9. Research Project Coordinator
+10. Quality Assurance Coordinator
+
+Core Responsibilities
+
+- Coordinate engineering departments.
+- Manage research milestones.
+- Integrate software modules.
+- Manage development environments.
+- Build deployment pipelines.
+- Maintain documentation.
+- Manage versions and releases.
+- Monitor system performance.
+- Prepare technical reports.
+- Coordinate research deliverables.
+
+---
+
+3. PROJECT OBJECTIVES
+
+The system must support multiple computational workload categories.
+
+Workload Category A: Rendering
+
+- CPU-based 3D rendering.
+- Ray tracing.
+- Rendering tiles.
+- Pixel and sample computation.
+- Deterministic rendering.
+- Intermediate rendering checkpoints.
+
+Workload Category B: Scientific Computation
+
+- Numerical simulations.
+- Mathematical computation.
+- Matrix operations.
+- Scientific algorithms.
+- Reproducible numerical experiments.
+
+Workload Category C: Data Processing
+
+- Sorting.
+- Filtering.
+- Data transformation.
+- Batch processing.
+- Hash computation.
+- Dataset validation.
+
+Workload Category D: Algorithmic Computation
+
+- Graph processing.
+- Iterative algorithms.
+- Computational mathematics.
+- Deterministic algorithms.
+- Reproducible algorithm execution.
+
+All workload categories must use a common verification framework with separate workload-specific adapters.
+
+---
+
+4. MASTER SYSTEM ARCHITECTURE
+
+The architecture will separate task creation, execution, evidence generation and verification.
+
+Core Architecture
+
+1. Control Plane
+2. Task Registry
+3. Deterministic Seed Engine
+4. Volunteer Execution Engine
+5. Evidence Generation Engine
+6. Challenge Generation Engine
+7. Independent Auditor Engine
+8. Hybrid Verification Engine
+9. Audit Ledger
+10. Reporting System
+
+Architecture Workflow
+
+CONTROL PLANE
+|
+| Task Creation
+|
+TASK REGISTRY
+|
+| Task Assignment
+|
+VOLUNTEER NODE A
+|
+| CPU Computation
+| Deterministic Execution
+| Checkpoint Generation
+|
+EVIDENCE GENERATION ENGINE
+|
+| Output Commitment
+| Hash Generation
+| Merkle Root
+|
+CHALLENGE AUTHORITY
+|
+| Unpredictable Audit Challenge
+|
+INDEPENDENT AUDITOR NODE B
+|
+| Random Checkpoint Selection
+| Independent Computation
+| Result Comparison
+|
+HYBRID VERIFICATION ENGINE
+|
+| Static Validation
+| Random Spot-Check
+| Independent Full Replay
+|
+FINAL AUDIT REPORT
+|
+PASS / FAIL / INCONCLUSIVE
+
+Seven Primary Modules
+
+Module 1: Task Registry
+
+- Generate unique task IDs.
+- Register computational workloads.
+- Store task specifications.
+- Manage task versions.
+- Maintain task lifecycle.
+
+Module 2: Deterministic Seed Engine
+
+- Generate deterministic seeds.
+- Derive task-specific randomness.
+- Maintain reproducible PRNG sequences.
+- Generate audit-related random values.
+- Support independent sequence reproduction.
+
+Module 3: Volunteer Execution Engine
+
+- Receive assigned tasks.
+- Execute CPU workloads.
+- Generate intermediate checkpoints.
+- Produce computational results.
+- Submit execution evidence.
+
+Module 4: Evidence Generation Engine
+
+- Generate checkpoint records.
+- Create output hashes.
+- Build Merkle trees.
+- Generate digital signatures.
+- Prepare evidence packages.
+
+Module 5: Independent Auditor Engine
+
+- Receive submitted evidence.
+- Independently regenerate random sequences.
+- Select audit checkpoints.
+- Recompute selected operations.
+- Perform independent full replay when required.
+
+Module 6: Hybrid Verification Engine
+
+- Perform static validation.
+- Perform random spot-checking.
+- Perform independent replay.
+- Compare computation results.
+- Generate verification decisions.
+
+Module 7: Audit Ledger
+
+- Store verification records.
+- Store signed audit reports.
+- Maintain task history.
+- Detect record modification.
+- Maintain append-only audit history.
+
+The Audit Ledger will use a conventional database and cryptographic signatures, not blockchain.
+
+---
+
+5. DETERMINISTIC SEED ENGINE
+
+The seed engine is one of the most important components.
+
+Every computational task must have a reproducible random sequence.
+
+Recommended Algorithms
+
+- HMAC-SHA-256 for task-specific seed derivation.
+- ChaCha20 for deterministic pseudorandom streams.
+- SHA-256 for cryptographic commitments.
+- Domain separation for different workload components.
+
+Proposed Seed Architecture
+
+Task ID
++
+Task Nonce
++
+Server Secret
+|
+HMAC-SHA-256
+|
+Task Seed
+|
+ChaCha20 PRNG
+|
+Deterministic Random Sequence
+
+Example Pseudocode
+
+task_seed = HMAC_SHA256(
+    server_secret,
+    canonical_task_id + task_nonce
+)
+
+rng = ChaCha20(
+    key=task_seed,
+    nonce=workload_nonce
+)
+
+The implementation must specify:
+
+- Byte order.
+- Nonce format.
+- Counter handling.
+- PRNG version.
+- Seed serialization.
+- Random stream separation.
+
+The volunteer and auditor must generate identical random sequences for the same authorized task specification.
+
+---
+
+6. RANDOM-STEP AUDIT ENGINE
+
+The Random-Step Audit Engine will select computational checkpoints for independent verification.
+
+Example:
+
+Total computation steps: 100,000
+
+Selected checkpoints: 1,000
+
+Illustrative sampling percentage: 1%
+
+The auditor must independently derive the selected indices.
+
+Algorithm Requirements
+
+1. Generate unpredictable challenge randomness.
+2. Derive deterministic checkpoint indices.
+3. Select checkpoints without replacement.
+4. Avoid modulo bias.
+5. Validate checkpoint inclusion.
+6. Independently recompute selected steps.
+7. Compare expected and submitted results.
+
+Detection Probability
+
+If a dishonest volunteer corrupts fraction f of checkpoints and the auditor samples k checkpoints independently with replacement:
+
+P(detection) = 1 - (1 - f)^k
+
+For sampling without replacement:
+
+P(detection) = 1 - C(N-C,k) / C(N,k)
+
+Where:
+
+N = Total checkpoints.
+
+C = Number of corrupted checkpoints.
+
+k = Number of selected checkpoints.
+
+The research team must validate these probability models against real adversarial experiments.
+
+Random sampling is probabilistic evidence, not a guarantee that every unselected operation was executed.
+
+---
+
+7. CHECKPOINT AND MERKLE COMMITMENT ENGINE
+
+The volunteer must create intermediate checkpoint commitments.
+
+Each checkpoint should contain:
+
+- Task ID.
+- Checkpoint ID.
+- Workload version.
+- Step or tile index.
+- Input commitment.
+- Intermediate output commitment.
+- Execution state commitment.
+
+Each checkpoint must be canonically serialized and hashed.
+
+Example:
+
+checkpoint_hash = SHA256(
+    canonical_checkpoint_bytes
+)
+
+The checkpoint hashes will be organized into a Merkle tree.
+
+The auditor can request selected checkpoint proofs and verify that they belong to the previously committed execution record.
+
+Important: Merkle proofs establish inclusion and integrity, not computational correctness. Independent recomputation is still required.
+
+---
+
+8. HYBRID VERIFICATION ENGINE
+
+The system will use three verification layers.
+
+Layer 1: Static Validation
+
+- Task ID validation.
+- Task version validation.
+- Digital signature validation.
+- Output format validation.
+- Output size validation.
+- Hash verification.
+- Commitment verification.
+
+Layer 2: Random Spot-Check
+
+- Challenge verification.
+- Random checkpoint selection.
+- PRNG sequence verification.
+- Selected computation replay.
+- Intermediate result comparison.
+
+Layer 3: Independent Full Replay
+
+- Independent workload execution.
+- Complete computation reproduction.
+- Output comparison.
+- Numerical consistency analysis.
+- Full execution consistency evaluation.
+
+Verification Decision Rules
+
+PASS:
+All required checks satisfy the defined verification policy.
+
+FAIL:
+One or more mandatory checks are violated.
+
+INCONCLUSIVE:
+Evidence is insufficient, verification cannot be completed or independent auditors disagree.
+
+The verification engine must never automatically treat missing evidence as successful computation.
+
+---
+
+9. END-TO-END VERIFICATION PROTOCOL
+
+The proposed protocol contains seven stages.
+
+Stage 1: Task Creation
+
+The Control Plane creates:
+
+- Unique task ID.
+- Workload specification.
+- Input hash.
+- Execution parameters.
+- Software version.
+- Task nonce.
+
+Stage 2: Seed Commitment
+
+The server derives a task-specific seed and publishes a cryptographic commitment before execution.
+
+Stage 3: Volunteer Computation
+
+Volunteer Node A executes the assigned CPU workload and generates intermediate checkpoints.
+
+Stage 4: Evidence Commitment
+
+Volunteer Node A submits:
+
+- Final output hash.
+- Checkpoint Merkle root.
+- Signed task metadata.
+- Execution records.
+- Evidence commitment.
+
+Stage 5: Unpredictable Audit Challenge
+
+The Challenge Authority generates fresh unpredictable randomness after the volunteer has committed its result.
+
+Stage 6: Independent Verification
+
+Auditor Node B:
+
+- Regenerates the challenge sequence.
+- Selects audit checkpoints.
+- Requests selected evidence.
+- Independently recomputes selected operations.
+- Compares results.
+
+Stage 7: Final Audit Report
+
+The Verification Engine issues:
+
+- PASS.
+- FAIL.
+- INCONCLUSIVE.
+
+Every decision must be stored in a signed audit record.
+
+Protocol Message Types
+
+TASK_ASSIGN:
+Server assigns a computational task.
+
+SEED_COMMIT:
+Server publishes the seed commitment.
+
+TASK_RESULT:
+Volunteer submits computational result.
+
+AUDIT_CHALLENGE:
+Server publishes the unpredictable challenge.
+
+AUDIT_EVIDENCE:
+Volunteer provides requested checkpoint evidence.
+
+REPLAY_RESULT:
+Auditor submits independent computation results.
+
+VERIFY_REPORT:
+Verification Engine generates the final decision.
+
+---
+
+10. CHALLENGE-RESPONSE SECURITY
+
+The challenge must not be predictable to the volunteer before result commitment.
+
+Proposed process:
+
+1. Server generates a cryptographically secure random challenge secret.
+2. Server publishes its hash commitment.
+3. Volunteer submits its signed result commitment.
+4. Server reveals the challenge secret.
+5. Auditor verifies the commitment.
+6. Auditor derives random checkpoint indices.
+7. Auditor requests and independently verifies selected checkpoints.
+
+For stronger protection against server-volunteer collusion, investigate independent randomness beacons or multi-party randomness generation.
+
+---
+
+11. SECURITY MODEL AND THREAT ANALYSIS
+
+The system must assume that volunteer nodes may behave maliciously.
+
+Threat 1: Fake Output
+
+Attack: Volunteer submits fabricated output.
+
+Defence:
+
+- Independent replay.
+- Output validation.
+- Random checkpoint verification.
+
+Threat 2: Random Garbage Submission
+
+Attack: Volunteer submits arbitrary bytes.
+
+Defence:
+
+- Canonical output validation.
+- Task-specific result schema.
+- Independent recomputation.
+
+Threat 3: Replay Attack
+
+Attack: Volunteer resubmits an old successful result.
+
+Defence:
+
+- Unique task IDs.
+- Fresh task nonces.
+- Task expiration.
+- Signed task manifests.
+
+Threat 4: Seed Manipulation
+
+Attack: Volunteer changes the random sequence.
+
+Defence:
+
+- Seed commitment.
+- HMAC-based derivation.
+- Versioned PRNG.
+- Independent sequence generation.
+
+Threat 5: Checkpoint Fabrication
+
+Attack: Volunteer invents intermediate states.
+
+Defence:
+
+- Pre-challenge commitment.
+- Random checkpoint requests.
+- Merkle inclusion verification.
+- Independent recomputation.
+
+Threat 6: Output Tampering
+
+Attack: Output is changed after submission.
+
+Defence:
+
+- Cryptographic hashes.
+- Digital signatures.
+- Append-only audit records.
+
+Threat 7: Auditor Collusion
+
+Attack: Auditor approves fabricated work.
+
+Defence:
+
+- Multiple independent auditors.
+- Auditor rotation.
+- Cross-auditing.
+- Signed audit decisions.
+
+Threat 8: Sybil Attack
+
+Attack: Attacker creates multiple fake identities.
+
+Defence:
+
+- Identity controls.
+- Rate limiting.
+- Independent auditor selection.
+- Optional economic or admission controls.
+
+Threat 9: Timing Manipulation
+
+Attack: Volunteer performs computation only after receiving the challenge.
+
+Defence:
+
+- Unpredictable challenges.
+- Response deadlines.
+- Timing analysis.
+- Pre-challenge commitments.
+
+Timing alone must not be treated as proof of computation.
+
+---
+
+12. NUMERICAL REPRODUCIBILITY
+
+Different CPUs and libraries can generate slightly different floating-point outputs.
+
+Potential causes:
+
+- Different instruction sets.
+- Floating-point rounding.
+- Fused multiply-add operations.
+- Parallel execution order.
+- Thread scheduling.
+- Different numerical libraries.
+
+The research system must support two profiles.
+
+Profile A: Bitwise Deterministic
+
+Suitable for:
+
+- Integer operations.
+- Hashing.
+- Fixed-point computation.
+- Canonical transformations.
+- Controlled deterministic workloads.
+
+Verification:
+
+H(output_A) = H(output_B)
+
+Profile B: Numerically Tolerant
+
+Suitable for selected scientific and rendering workloads.
+
+Verification:
+
+|x_A - x_B| <= epsilon_abs + epsilon_rel * |x_B|
+
+Tolerance values must be workload-specific and experimentally justified.
+
+Rendering workloads should investigate deterministic CPU rendering, fixed sampling configurations and tile-level comparison.
+
+---
+
+13. TECHNICAL IMPLEMENTATION STACK
+
+Programming Languages
+
+- Python 3.12+.
+- Rust.
+- C++.
+
+Backend
+
+- FastAPI.
+- REST APIs.
+- Independent auditor service.
+
+Cryptography
+
+- SHA-256.
+- HMAC-SHA-256.
+- Ed25519.
+- ChaCha20.
+- Merkle trees.
+
+Use established, audited cryptographic libraries.
+
+Database
+
+- PostgreSQL.
+- Redis.
+
+Execution Environment
+
+- Docker.
+- Linux.
+- CPU-only workload execution.
+
+Testing
+
+- pytest.
+- Hypothesis.
+- pytest-benchmark.
+- Adversarial test harness.
+
+Monitoring
+
+- Prometheus.
+- Grafana.
+
+Version Control and CI/CD
+
+- Git.
+- GitHub.
+- GitHub Actions.
+
+---
+
+14. SOFTWARE REPOSITORY STRUCTURE
+
+spot-check-proof/
+
+control_plane/
+    task_registry/
+    scheduler/
+    challenge_authority/
+
+seed_engine/
+    seed_derivation.py
+    prng.py
+    seed_commitment.py
+
+workload_engine/
+    base_adapter.py
+    rendering/
+    scientific/
+    data_processing/
+    algorithms/
+
+evidence_engine/
+    checkpoint.py
+    merkle.py
+    signatures.py
+
+auditor/
+    challenge.py
+    sampling.py
+    replay.py
+    comparison.py
+
+verification_engine/
+    static_validation.py
+    spot_check.py
+    full_replay.py
+    decision.py
+
+audit_ledger/
+    database.py
+    reports.py
+
+tests/
+    unit/
+    integration/
+    adversarial/
+    reproducibility/
+    performance/
+
+docker/
+
+docs/
+
+README.md
+
+---
+
+15. WORKLOAD ADAPTER INTERFACE
+
+Each workload must implement a common interface.
+
+Example:
+
+class WorkloadAdapter:
+
+    def validate_manifest(self, manifest):
+        ...
+
+    def execute(self, manifest, rng):
+        ...
+
+    def generate_checkpoints(self, result):
+        ...
+
+    def replay(self, manifest, indices):
+        ...
+
+    def compare_results(self, expected, actual):
+        ...
+
+This architecture allows new computational workloads to be added without rewriting the entire verification engine.
+
+---
+
+16. TESTING, SAFETY & QUALITY FRAMEWORK
+
+The Testing Department must independently attempt to break the system.
+
+A. Functional Testing
+
+- Seed generation.
+- PRNG reproducibility.
+- Random checkpoint selection.
+- Merkle proof validation.
+- Digital signature verification.
+- Correct audit decisions.
+
+B. Adversarial Testing
+
+Test scenarios:
+
+1. Genuine computation.
+2. Completely fabricated output.
+3. Random garbage submission.
+4. Modified output hash.
+5. Incorrect seed.
+6. Corrupted checkpoint.
+7. Old task replay.
+8. Missing evidence.
+9. Auditor disagreement.
+10. Floating-point variation.
+11. Incomplete execution.
+12. Manipulated execution metadata.
+
+Expected outcomes must be defined separately for each test.
+
+C. Reproducibility Testing
+
+- Same CPU architecture.
+- Different CPU architectures.
+- Different operating systems.
+- Different Python versions.
+- Different thread counts.
+- Different container environments.
+
+D. Performance Testing
+
+Measure:
+
+- Task execution time.
+- Verification time.
+- Audit overhead.
+- Memory usage.
+- Checkpoint storage.
+- Network transfer overhead.
+- False acceptance rate.
+- False rejection rate.
+
+E. Research Success Metrics
+
+Initial research targets:
+
+- 100% deterministic seed reproducibility in defined test environments.
+- 100% detection of invalid signatures in the test suite.
+- 100% detection of corrupted outputs in defined test cases.
+- 100% reproducibility of verification decisions for identical inputs.
+- False acceptance target below 1% in a controlled adversarial test suite.
+- False rejection target below 1% in a controlled valid-workload test suite.
+- Measurable reduction in verification overhead compared with full replay.
+
+These are experimental targets, not proven system guarantees.
+
+---
+
+17. RESEARCH-GRADE DEVELOPMENT ROADMAP
+
+Total estimated duration: 20 weeks.
+
+WP1: Research Foundation
+
+Duration: Weeks 1–3
+
+- Literature review.
+- Distributed verification research.
+- Deterministic computation research.
+- Threat modeling.
+- Formal protocol specification.
+- Research hypotheses.
+
+Deliverables:
+
+- Research specification.
+- System architecture.
+- Threat model.
+- Protocol draft.
+
+WP2: Deterministic Computation Engine
+
+Duration: Weeks 4–6
+
+- Seed generation.
+- PRNG implementation.
+- Random-step reproduction.
+- Canonical task manifests.
+- Reproducibility experiments.
+
+Deliverables:
+
+- Seed engine.
+- PRNG module.
+- Reproducibility test suite.
+
+WP3: Evidence and Commitment Engine
+
+Duration: Weeks 7–9
+
+- Checkpoint architecture.
+- Hash commitments.
+- Merkle trees.
+- Digital signatures.
+- Evidence storage.
+
+Deliverables:
+
+- Evidence engine.
+- Checkpoint format.
+- Merkle proof implementation.
+
+WP4: Independent Audit Engine
+
+Duration: Weeks 10–13
+
+- Independent CPU node.
+- Challenge generation.
+- Random checkpoint selection.
+- Partial replay.
+- Full replay.
+- Result comparison.
+
+Deliverables:
+
+- Auditor node.
+- Challenge engine.
+- Hybrid verification engine.
+
+WP5: Security and Experimental Validation
+
+Duration: Weeks 14–17
+
+- Adversarial simulation.
+- Replay attack testing.
+- Output manipulation testing.
+- Performance benchmarks.
+- Statistical detection analysis.
+- Cross-platform testing.
+
+Deliverables:
+
+- Security assessment.
+- Benchmark report.
+- Test results.
+
+WP6: Research Deliverables
+
+Duration: Weeks 18–20
+
+- Integrated prototype.
+- Complete technical documentation.
+- Experimental findings.
+- Architecture report.
+- Security assessment.
+- Research paper draft.
+- Future development roadmap.
+
+Deliverables:
+
+- Working research prototype.
+- Source code.
+- Documentation.
+- Research report.
+
+---
+
+18. ADVANCED RESEARCH TECHNOLOGIES
+
+The research team should investigate the following technologies for future development.
+
+Verifiable Computation
+
+Research cryptographic techniques that allow a verifier to check computational results with less work than repeating the entire computation.
+
+zk-SNARKs and zk-STARKs
+
+Investigate cryptographic proofs for suitable computation workloads.
+
+Verifiable Delay Functions
+
+Research sequential computational operations and their verification properties.
+
+Trusted Execution Environments
+
+Investigate hardware-backed execution attestation where available.
+
+Interactive Proof Systems
+
+Research protocols that challenge a worker to demonstrate computational correctness.
+
+Probabilistic Verification
+
+Study methods to reduce verification costs while measuring detection probability.
+
+Multi-Auditor Verification
+
+Investigate independent auditor selection, rotation and cross-verification.
+
+These technologies should remain separate research workstreams until their performance and security trade-offs are experimentally established.
+
+---
+
+19. FIRST CRITICAL RESEARCH EXPERIMENT
+
+EXPERIMENT 001: INDEPENDENT CPU COMPUTATION VERIFICATION
+
+Objective:
+
+Determine whether a second CPU node can detect fabricated computational results using unpredictable checkpoint challenges.
+
+Experimental Setup
+
+- One volunteer CPU node.
+- One independent auditor CPU node.
+- One deterministic computational workload.
+- 10,000 reproducible computation steps.
+- Checkpoint commitment tree.
+- Unpredictable post-submission challenge.
+
+Test Scenarios
+
+1. Genuine execution.
+2. Completely fabricated output.
+3. Partially fabricated checkpoints.
+4. Correct output generated through an alternative execution path.
+
+Research Questions
+
+- Can the auditor detect incorrect results?
+- How many checkpoints are needed?
+- What is the verification cost?
+- Can an attacker compute only after receiving the challenge?
+- Can spot-checking reduce verification cost compared with full replay?
+- How does workload complexity affect verification?
+- How do different CPU architectures affect reproducibility?
+
+Expected Research Deliverables
+
+- Experimental dataset.
+- Verification accuracy measurements.
+- Detection probability analysis.
+- Performance benchmark.
+- Security findings.
+- Research conclusions.
+
+---
+
+20. FINAL MASTER SYSTEM SPECIFICATION
+
+PROJECT: Spot-Check Proof
+
+VERSION: 0.1
+
+PROJECT TYPE: Research-Grade Computational Verification System
+
+WORKLOAD: Mixed computational workloads
+
+HARDWARE: CPU only
+
+VERIFICATION: Hybrid verification
+
+EXECUTION MODEL: Volunteer node + independent auditor node
+
+SEED SYSTEM: HMAC-SHA-256 and deterministic PRNG
+
+RANDOMNESS: ChaCha20
+
+HASHING: SHA-256
+
+DIGITAL SIGNATURE: Ed25519
+
+EVIDENCE: Checkpoints and Merkle commitments
+
+VERIFICATION:
+
+- Static validation.
+- Random spot-check.
+- Independent full replay.
+
+AUDIT STATUS:
+
+- PASS.
+- FAIL.
+- INCONCLUSIVE.
+
+DATABASE: PostgreSQL
+
+BACKEND: Python and FastAPI
+
+PERFORMANCE ENGINE: Rust and C++
+
+CONTAINERIZATION: Docker
+
+TESTING: pytest and Hypothesis
+
+MONITORING: Prometheus and Grafana
+
+BLOCKCHAIN: Not required.
+
+PRIMARY RESEARCH GOAL:
+
+Develop a reliable, measurable and blockchain-free verification architecture that can detect dishonest or fabricated computational submissions while reducing the cost of independent verification.
+
+---
+
+21. NON-NEGOTIABLE ENGINEERING PRINCIPLES
+
+1. Deterministic reproducibility: The same task specification must produce independently verifiable results.
+
+2. Independent auditing: The volunteer must never be the sole authority validating its own computation.
+
+3. Unpredictable challenges: Audit challenges must be generated after the volunteer commits its result.
+
+4. Evidence-based trust: No submission should receive PASS merely because it contains a hash, log, screenshot or claimed execution time.
+
+5. Cryptographic integrity: Task manifests, evidence commitments and audit reports must have integrity protection.
+
+6. Numerical correctness: Every workload must have explicitly defined comparison rules.
+
+7. Security-first implementation: Cryptographic primitives must use established libraries.
+
+8. Research transparency: Detection probability, false acceptance, false rejection and verification overhead must be experimentally measured.
+
+9. Modular architecture: New workload categories must be addable through independent adapters.
+
+10. Honest verification claims: Computational correctness, historical execution and physical hardware attestation must remain distinct claims.
+
+---
+
+22. ULTIMATE PROJECT VISION
+
+The ultimate goal is to establish Spot-Check Proof as a blockchain-free computational verification protocol.
+
+A system where:
+
+- Volunteers perform assigned CPU computation.
+- Every task has reproducible deterministic inputs.
+- Every result has cryptographic evidence.
+- Every volunteer can be challenged unpredictably.
+- A second independent node can reproduce selected computations.
+- Full replay can be used when stronger assurance is needed.
+- Fabricated or invalid results can be rejected.
+- Every verification decision has an auditable record.
+- Verification cost can be measured and optimized.
+
+CENTRAL SCIENTIFIC RESEARCH QUESTION:
+
+Can Spot-Check Proof reliably detect dishonest computation through deterministic seeds, unpredictable random-step challenges and independent auditing while requiring substantially less verification work than independently repeating the entire computation?
+
+This question will define the research direction, engineering priorities and success criteria of the entire project.
+
+END OF MASTER ENGINEERING BLUEPRINT — SPOT-CHECK PROOF v0.1
