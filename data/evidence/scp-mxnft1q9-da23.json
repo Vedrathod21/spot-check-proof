@@ -1,0 +1,183 @@
+{
+  "protocolVersion": "scp/v2",
+  "verifiedAt": "2026-12-14T15:38:18.880Z",
+  "taskId": "scp-mxnft1q9-da23",
+  "manifest": {
+    "protocolVersion": "scp/v2",
+    "taskId": "scp-mxnft1q9-da23",
+    "workloadType": "data_pipeline",
+    "workloadVersion": "0.2.0",
+    "numTiles": 32,
+    "workPerTile": 120,
+    "profile": "bitwise_deterministic",
+    "keyId": "k-mxnft1p0-0423"
+  },
+  "seedCommitment": "dd935a10042f084077a17486450ce966edc808b7ffa1bd952dfcafa483ddb9bd",
+  "merkleRoot": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+  "finalOutputHash": "ab46ddc3c273a8a292d469689b3eee8b2bdbf395022f6cbe6fc7f7c86b57b336",
+  "volunteerSignatureHex": "190b7bc1635f8bc87be7c914de7c0a7e177cbd219760dad04d3e8dabedac72c802b75c08719967f0292521f02af7dd9b1ff661025550eac6817b807d66321809",
+  "challenge": {
+    "taskId": "scp-mxnft1q9-da23",
+    "merkleRoot": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+    "challengeSecret": "3a675317a5487935c4c5afb7c326cd47f7de83cc814bc7c1a0678c0e59d178fa",
+    "commitment": "ef6b94d456a5ab5dd503b35e2c60f6bd7d0df2b25a235f01862b220841803368",
+    "k": 6,
+    "issuedAt": 1797262698878,
+    "expiresAt": 1797262998878
+  },
+  "decision": {
+    "taskId": "scp-mxnft1q9-da23",
+    "protocolVersion": "scp/v2",
+    "policy": "standard",
+    "status": "PASS",
+    "staticOk": true,
+    "signatureOk": true,
+    "merkleRootOk": true,
+    "challengeFreshOk": true,
+    "spotCheck": {
+      "selectedIndices": [
+        1,
+        2,
+        3,
+        5,
+        18,
+        30
+      ],
+      "matchedIndices": [
+        1,
+        2,
+        3,
+        5,
+        18,
+        30
+      ],
+      "mismatchedIndices": [],
+      "merkleProofsVerified": 6,
+      "merkleProofsFailed": 0,
+      "sampleProofs": [
+        {
+          "leafIndex": 1,
+          "leafHash": "b1c326247e2d0552b50b7754ecd6f3bb21b3da9a1334be68051478e0cc9f006c",
+          "siblings": [
+            "a16d4929cb779d1357a0aeccb4a1205c3edd60e054daed1e0cb4de01313eafca",
+            "b79124afea9bd31fb8816ccdce175bb0fc6a60cba053819a2ad9afbf12847fe9",
+            "5955e29b8dabd3cdb4d81c98bd212ecd473748cefa9a0e6c2ec14a9bdabb0028",
+            "436e5af17d0b1bd12e57a1e4273e8f0ccfd8b3467e8d8fc3ba7d3d18b594f622",
+            "74dd905cea34293bd7c344e68768e9a8e5e8cf8648aac92f2edd8d0d2b2ad93b"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        },
+        {
+          "leafIndex": 2,
+          "leafHash": "66f749c3b1bc400c0916836cde37d14cd1e2e9e1dcd07825f13a24160c6bacaf",
+          "siblings": [
+            "c8da43bb8d8dfb965470c5b3b0c2aecff39555befa2ded8ee4b9b8150021fa70",
+            "39f1ed0cbf45ea9404b15ce6efe823c78de86c3ae5c331addfe5f682f7b52047",
+            "5955e29b8dabd3cdb4d81c98bd212ecd473748cefa9a0e6c2ec14a9bdabb0028",
+            "436e5af17d0b1bd12e57a1e4273e8f0ccfd8b3467e8d8fc3ba7d3d18b594f622",
+            "74dd905cea34293bd7c344e68768e9a8e5e8cf8648aac92f2edd8d0d2b2ad93b"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        },
+        {
+          "leafIndex": 3,
+          "leafHash": "c8da43bb8d8dfb965470c5b3b0c2aecff39555befa2ded8ee4b9b8150021fa70",
+          "siblings": [
+            "66f749c3b1bc400c0916836cde37d14cd1e2e9e1dcd07825f13a24160c6bacaf",
+            "39f1ed0cbf45ea9404b15ce6efe823c78de86c3ae5c331addfe5f682f7b52047",
+            "5955e29b8dabd3cdb4d81c98bd212ecd473748cefa9a0e6c2ec14a9bdabb0028",
+            "436e5af17d0b1bd12e57a1e4273e8f0ccfd8b3467e8d8fc3ba7d3d18b594f622",
+            "74dd905cea34293bd7c344e68768e9a8e5e8cf8648aac92f2edd8d0d2b2ad93b"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        },
+        {
+          "leafIndex": 5,
+          "leafHash": "79dcf564802132f0d004937722f898f8d6fe1ea039b991fdcf097374b8d5b71d",
+          "siblings": [
+            "599415e07c1093a6a282c04da23e6358a99e22f8931f6bad7e3acc13c85980d7",
+            "409dacb41c7034f0443657167241ad8badde394de166366e577639188476c505",
+            "299789472e312d9183835ccc5cc7ffd96127fc187b5c1beac293e05e9eee63d1",
+            "436e5af17d0b1bd12e57a1e4273e8f0ccfd8b3467e8d8fc3ba7d3d18b594f622",
+            "74dd905cea34293bd7c344e68768e9a8e5e8cf8648aac92f2edd8d0d2b2ad93b"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        },
+        {
+          "leafIndex": 18,
+          "leafHash": "67de3fa1ebfdbabaa0339c00d80451e1a9684ac68f8d1e0992cb401d84f942bb",
+          "siblings": [
+            "01260bc12df57db38d45972c7152614bb34da1a4cec4b3e41509c4067d8a0eb8",
+            "dce3f5268f51969888b4e25d74cf11972d117c0e247771c078064c37359d8205",
+            "d802ba6ae98553d7ee2b969d9ca57389b38f99628ac0416d87c85b89e8c3f34d",
+            "24e651f67ad54e549588c7700b3f528c716f9699d828ac3f837b209ba570eb52",
+            "78ccd51f5ec6976863930aaa8bc13d21c1761317951b14d0efeaae889dac458c"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        },
+        {
+          "leafIndex": 30,
+          "leafHash": "d8b2a6cfd6b99d2d2e5953e46f0b1dd41a190f45f9afa555eb16b03e3dc088d9",
+          "siblings": [
+            "c4c2701a07e10873cc2c91f19aecff3ea3aa8df36d21f477f342a1880b363c62",
+            "02e0a141dc353e30155a9e29f1b1c18a2993cdd002c5683af4447089ed1a4cbe",
+            "fd1050e54edec4e1fa8362a8eb36a67e056b0ed203db587286866414016d9add",
+            "370ca83be841feb0f0e26a5edc7c707949cb7a5aa1ac576e3340add932edbc8e",
+            "78ccd51f5ec6976863930aaa8bc13d21c1761317951b14d0efeaae889dac458c"
+          ],
+          "root": "56dfc9d4f39ad8107ec7d808bc6def23b7e25e475b93544adeb223cde367c7e1",
+          "verified": true
+        }
+      ],
+      "allMatched": true,
+      "details": "All 6 sampled tiles verified via Merkle inclusion and independent recomputation."
+    },
+    "auditorConsensus": [
+      {
+        "auditorId": "auditor-alpha",
+        "status": "PASS",
+        "checkedIndices": [
+          1,
+          2,
+          3,
+          5,
+          18,
+          30
+        ],
+        "mismatchedIndices": []
+      },
+      {
+        "auditorId": "auditor-beta",
+        "status": "PASS",
+        "checkedIndices": [
+          1,
+          2,
+          3,
+          5,
+          18,
+          30
+        ],
+        "mismatchedIndices": []
+      }
+    ],
+    "fullReplayOk": null,
+    "reasons": [],
+    "confidenceNote": "Static validation + multi-auditor spot-check of 6 tiles passed.",
+    "verifiedAt": "2026-12-14T15:38:18.880Z",
+    "metrics": {
+      "volunteerMs": 121.22,
+      "staticValidationMs": 1.682,
+      "spotCheckMs": 2.261,
+      "fullReplayMs": null,
+      "overheadRatio": 0.0187,
+      "theoreticalDetectionWithReplacement": 0,
+      "theoreticalDetectionWithoutReplacement": 0
+    }
+  },
+  "checkpointCount": 32
+}
